@@ -17,6 +17,9 @@ interface HeroProps {
 export const Hero: React.FC<HeroProps> = ({ onOpenInstantModal }) => {
   const [telegram, setTelegram] = useState('');
   const [email, setEmail] = useState('');
+  const [isEmployer, setIsEmployer] = useState(false);
+  const [employerError, setEmployerError] = useState(false);
+  const [showCandidateNotice, setShowCandidateNotice] = useState(false);
   const [tgError, setTgError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -33,6 +36,12 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInstantModal }) => {
     setTgError(null);
 
     if (!email.trim()) return;
+
+    if (!isEmployer) {
+      setEmployerError(true);
+      return;
+    }
+    setEmployerError(false);
 
     setLoading(true);
 
@@ -72,7 +81,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInstantModal }) => {
             alt="Logo"
             className="w-4 h-4 rounded-md object-cover shrink-0"
           />
-          <span className="truncate">KOTEL HR · ВАРИМ ИДЕАЛЬНЫЕ КАДРЫ ДЛЯ АРБИТРАЖА</span>
+          <span className="truncate">B2B-РЕКРУТИНГ ДЛЯ IGAMING-КОМАНД, ПП И ПРОДУКТОВ</span>
         </div>
 
         {/* 2-Column Layout */}
@@ -80,15 +89,23 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInstantModal }) => {
           {/* Left Column (7 cols): Copy & Instant Form */}
           <div className="lg:col-span-7 w-full max-w-full">
             <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold text-white leading-[1.18] sm:leading-[1.12] tracking-tight mb-4 sm:mb-6 [text-wrap:balance]">
-              Подбор специалистов и сборка команд{' '}
+              Найдем и проверим байеров, тимлидов и Dev{' '}
               <span className="text-[#97D700] underline decoration-[#8B5CF6]/60 decoration-wavy decoration-2">
-                для арбитража трафика
+                в вашу iGaming-команду за 5 дней
               </span>
             </h1>
 
-            <p className="text-sm sm:text-lg text-[#E5E0F5]/90 leading-relaxed mb-6 sm:mb-8 max-w-2xl font-normal">
-              Закрываем любые направления и тяжелые вертикали. Проверяем реальные статы и заливы кандидатов через Keitaro и Binom.
+            <p className="text-sm sm:text-lg text-[#E5E0F5]/90 leading-relaxed mb-4 sm:mb-5 max-w-2xl font-normal">
+              Услуга найма персонала в вертикали iGaming (Gambling &amp; Betting) для арбитражных команд, партнерок и прямых казино-продуктов. Проверяем реальные статы, спенды и FTD через Keitaro и Binom до первого собеседования.
             </p>
+
+            {/* Clear B2B Employer Filter Notice */}
+            <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#1A142E]/90 border border-[#F7CED7]/30 text-[11px] sm:text-xs text-[#F7CED7] mb-5 sm:mb-6 max-w-xl">
+              <span className="w-2 h-2 rounded-full bg-[#97D700] shrink-0" />
+              <span>
+                <b className="text-white">Только для работодателей в iGaming:</b> закрываем вакансии в вашем бизнесе. Соискателям работу не ищем.
+              </span>
+            </div>
 
             {/* Instant Fast Form */}
             <div className="p-4 sm:p-6 rounded-2xl bg-[#141022] border border-[#8B5CF6]/30 shadow-2xl mb-6 sm:mb-8 max-w-xl w-full">
@@ -97,15 +114,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInstantModal }) => {
                   <div className="w-12 h-12 rounded-full bg-[#1A142E] border border-[#97D700] text-[#97D700] mx-auto flex items-center justify-center mb-2">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
-                  <h4 className="text-base font-bold text-white mb-1">Заявка принята в Котел!</h4>
+                  <h4 className="text-base font-bold text-white mb-1">Запрос на подбор принят!</h4>
                   <p className="text-xs text-[#E5E0F5] leading-relaxed">
-                    Мы скоро свяжемся с вами в Telegram <b className="text-[#97D700]">{telegram}</b> или по почте <b className="text-[#F7CED7]">{email}</b> для уточнения задачи.
+                    Мы скоро свяжемся с вами в Telegram <b className="text-[#97D700]">{telegram}</b> или по почте <b className="text-[#F7CED7]">{email}</b> для брифинга по вашему будущему сотруднику.
                   </p>
                 </div>
               ) : (
                 <form onSubmit={handleHeroSubmit} className="space-y-3" data-block-name="Главный экран (Hero) — Быстрая заявка">
                   <div className="flex flex-wrap items-center justify-between text-xs font-mono font-bold text-[#F7CED7] gap-1 mb-1">
-                    <span>Быстрый запрос на подбор:</span>
+                    <span>Заказать подбор сотрудников в команду:</span>
                     <span className="text-[#97D700]">ОТВЕТИМ ЗА 15–30 МИНУТ</span>
                   </div>
 
@@ -118,7 +135,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInstantModal }) => {
                         autoComplete="off"
                         inputMode="text"
                         required
-                        placeholder="Telegram (@username)*"
+                        placeholder="Ваш Telegram (@username)*"
                         value={telegram}
                         onChange={handleTelegramChange}
                         className={`w-full px-3.5 py-3 text-base sm:text-sm rounded-xl bg-[#0B0813] text-white border ${
@@ -140,7 +157,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInstantModal }) => {
                         autoComplete="email"
                         inputMode="email"
                         required
-                        placeholder="Рабочий Email*"
+                        placeholder="Корпоративный Email*"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         className="w-full px-3.5 py-3 text-base sm:text-sm rounded-xl bg-[#0B0813] text-white border border-[#8B5CF6]/30 focus:border-[#97D700] focus:ring-1 focus:ring-[#97D700] focus:outline-none placeholder:text-[#A39AB8]/60"
@@ -148,22 +165,68 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInstantModal }) => {
                     </div>
                   </div>
 
+                  {/* Mandatory B2B confirmation checkbox (pure UI filter, does not alter lead payload) */}
+                  <label
+                    className={`flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-colors ${
+                      employerError
+                        ? 'bg-rose-950/30 border-rose-400/70'
+                        : isEmployer
+                        ? 'bg-[#1A142E]/80 border-[#97D700]/50'
+                        : 'bg-[#0B0813]/80 border-[#8B5CF6]/25 hover:border-[#8B5CF6]/50'
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={isEmployer}
+                      onChange={(e) => {
+                        setIsEmployer(e.target.checked);
+                        if (e.target.checked) setEmployerError(false);
+                      }}
+                      className="mt-0.5 w-4 h-4 accent-[#97D700] rounded shrink-0 cursor-pointer"
+                    />
+                    <span className="text-[11px] sm:text-xs text-[#E5E0F5] leading-snug">
+                      Я <b className="text-white">работодатель / представитель команды</b> и ищу сотрудников в штат <span className="text-[#A39AB8]">(не ищу работу)</span>
+                    </span>
+                  </label>
+                  {employerError && (
+                    <div className="flex items-center gap-1 text-[11px] text-rose-400 font-medium">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      <span>Подтвердите, что вы нанимаете сотрудников (мы не трудоустраиваем соискателей).</span>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
                     disabled={loading}
                     className="w-full py-3.5 px-4 rounded-xl bg-[#97D700] hover:bg-[#85be00] text-[#0B0813] font-black text-sm transition-all shadow-lg shadow-[#97D700]/25 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] min-h-[46px]"
                   >
                     <Sparkles className="w-4 h-4 text-[#0B0813]" />
-                    <span>{loading ? 'Отправляем...' : 'Отправить заявку · Скоро свяжемся'}</span>
+                    <span>{loading ? 'Отправляем...' : 'Найти сотрудников в штат · 15–30 мин'}</span>
                     <ArrowRight className="w-4 h-4 text-[#0B0813]" />
                   </button>
+
+                  {/* Candidate self-filter link (no Pixel Lead, no form submission) */}
+                  <div className="pt-1 text-center">
+                    <button
+                      type="button"
+                      onClick={() => setShowCandidateNotice((prev) => !prev)}
+                      className="text-[11px] text-[#A39AB8] hover:text-[#F7CED7] underline decoration-dotted cursor-pointer transition-colors"
+                    >
+                      Вы специалист и ищете работу / команду? Нажмите сюда
+                    </button>
+                    {showCandidateNotice && (
+                      <div className="mt-2 p-2.5 rounded-xl bg-[#1A142E] border border-amber-400/40 text-left text-[11px] text-[#E5E0F5] leading-relaxed">
+                        <b className="text-amber-300">Обратите внимание:</b> KOTEL HR — это B2B-агентство для владельцев команд и компаний. Мы <b>не принимаем резюме</b> и не подбираем вакансии через этот сайт. Пожалуйста, не отправляйте форму, если ищете работу.
+                      </div>
+                    )}
+                  </div>
 
                   {/* 100% Confidentiality Guarantee Notice */}
                   <div className="p-2.5 rounded-xl bg-[#0B0813] border border-[#8B5CF6]/20 mt-2">
                     <div className="flex items-start gap-2 text-[11px] text-[#A39AB8] leading-tight">
                       <ShieldCheck className="w-4 h-4 text-[#97D700] shrink-0 mt-0.5" />
                       <span>
-                        <b className="text-white">100% конфиденциально:</b> ваша заявка идет только напрямую к нам. Ваши контакты и данные никогда не попадут третьим лицам.
+                        <b className="text-white">100% конфиденциально:</b> ваша заявка на подбор персонала идет напрямую руководству агентства и не публикуется в открытом доступе.
                       </span>
                     </div>
                   </div>
@@ -186,7 +249,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenInstantModal }) => {
                   12 000+
                 </span>
                 <span className="text-[10px] sm:text-xs text-[#E5E0F5] font-medium block leading-tight">База профи</span>
-                <span className="text-[9px] sm:text-[10px] text-[#A39AB8] block mt-0.5">Арбитраж и tech</span>
+                <span className="text-[9px] sm:text-[10px] text-[#A39AB8] block mt-0.5">iGaming и tech</span>
               </div>
 
               <div>

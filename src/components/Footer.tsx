@@ -16,6 +16,8 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onOpenInstantModal }) => {
   const [telegram, setTelegram] = useState('');
   const [email, setEmail] = useState('');
+  const [isEmployer, setIsEmployer] = useState(false);
+  const [employerError, setEmployerError] = useState(false);
   const [tgError, setTgError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -31,6 +33,12 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInstantModal }) => {
     setTgError(null);
 
     if (!email.trim()) return;
+
+    if (!isEmployer) {
+      setEmployerError(true);
+      return;
+    }
+    setEmployerError(false);
 
     setLoading(true);
 
@@ -77,7 +85,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInstantModal }) => {
             </div>
 
             <p className="text-xs text-[#A39AB8] leading-relaxed max-w-sm font-normal">
-              Специализированное рекрутинговое агентство для арбитража трафика и digital-проектов. Варим идеальные кадры под любые вертикали, проверяем реальные статы и закрываем позиции от 5 дней.
+              B2B рекрутинговое агентство в вертикали iGaming для владельцев арбитражных команд, партнерок и прямых казино-продуктов. Находим и проверяем специалистов в ваш штат от 5 дней (только для работодателей).
             </p>
 
             <div className="pt-2">
@@ -86,7 +94,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInstantModal }) => {
                 className="px-5 py-3 rounded-xl bg-[#1A142E] hover:bg-[#231A3F] border border-[#8B5CF6]/40 text-xs font-bold text-[#F7CED7] hover:text-white transition-colors cursor-pointer flex items-center gap-2 min-h-[44px]"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#97D700]" />
-                <span>Оставить заявку на подбор</span>
+                <span>Нанять специалистов в штат</span>
               </button>
             </div>
           </div>
@@ -128,14 +136,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInstantModal }) => {
           {/* Fast Instant Form inside Footer */}
           <div className="md:col-span-4 space-y-3">
             <div className="text-xs font-mono font-bold text-[#F7CED7] uppercase tracking-wider">
-              Быстрый запрос на подбор
+              Заказать подбор персонала (B2B)
             </div>
 
             {submitted ? (
               <div className="p-4 rounded-xl bg-[#141022] border border-[#97D700]/40 text-center">
                 <CheckCircle2 className="w-6 h-6 text-[#97D700] mx-auto mb-1.5" />
-                <span className="text-xs font-bold text-white block">Заявка принята в Котел!</span>
-                <span className="text-[11px] text-[#A39AB8]">Мы скоро свяжемся с вами в Telegram или по почте</span>
+                <span className="text-xs font-bold text-white block">Заявка принята!</span>
+                <span className="text-[11px] text-[#A39AB8]">Скоро свяжемся с вами для брифинга по кандидатам</span>
               </div>
             ) : (
               <form onSubmit={handleFooterSubmit} className="space-y-2.5" data-block-name="Подвал (Footer) — Быстрая заявка">
@@ -167,18 +175,47 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInstantModal }) => {
                   autoComplete="email"
                   inputMode="email"
                   required
-                  placeholder="Рабочий Email*"
+                  placeholder="Корпоративный Email*"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="w-full px-3.5 py-3 text-base sm:text-xs rounded-xl bg-[#141022] text-white border border-[#8B5CF6]/30 focus:border-[#97D700] focus:outline-none placeholder:text-[#A39AB8]/60"
                 />
+
+                <label
+                  className={`flex items-start gap-2 p-2 rounded-xl border cursor-pointer transition-colors ${
+                    employerError
+                      ? 'bg-rose-950/30 border-rose-400/70'
+                      : isEmployer
+                      ? 'bg-[#1A142E]/80 border-[#97D700]/50'
+                      : 'bg-[#141022] border-[#8B5CF6]/25 hover:border-[#8B5CF6]/50'
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={isEmployer}
+                    onChange={(e) => {
+                      setIsEmployer(e.target.checked);
+                      if (e.target.checked) setEmployerError(false);
+                    }}
+                    className="mt-0.5 w-3.5 h-3.5 accent-[#97D700] rounded shrink-0 cursor-pointer"
+                  />
+                  <span className="text-[10px] sm:text-[11px] text-[#E5E0F5] leading-snug">
+                    Я <b className="text-white">работодатель</b>, нанимаю в команду (не ищу работу)
+                  </span>
+                </label>
+                {employerError && (
+                  <div className="flex items-center gap-1 text-[10px] text-rose-400 font-medium">
+                    <AlertCircle className="w-3 h-3 shrink-0" />
+                    <span>Только для работодателей.</span>
+                  </div>
+                )}
 
                 <button
                   type="submit"
                   disabled={loading}
                   className="w-full py-3 px-4 text-xs font-bold text-[#0B0813] bg-[#97D700] hover:bg-[#85be00] rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-1.5 min-h-[44px]"
                 >
-                  <span>{loading ? 'Отправляем...' : 'Отправить заявку · Скоро свяжемся'}</span>
+                  <span>{loading ? 'Отправляем...' : 'Нанять в команду · 15–30 мин'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </form>

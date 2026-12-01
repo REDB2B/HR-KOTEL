@@ -71,7 +71,7 @@ export const CauldronAnimation: React.FC = () => {
           }`}
         >
           <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#F7CED7]" />
-          <span className="whitespace-nowrap">+ Senior FB Buyer</span>
+          <span className="whitespace-nowrap">+ iGaming FB Buyer</span>
         </div>
       </div>
 

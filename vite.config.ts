@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 
 // ✅ Безопасный конфиг без __dirname (предотвращает ошибки ESM в Node 22)
 export default defineConfig({
-  base: '/',
+  base: './',
   plugins: [react(), tailwindcss()],
   build: {
     outDir: 'dist',

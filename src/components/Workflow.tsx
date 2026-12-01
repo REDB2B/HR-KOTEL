@@ -14,9 +14,9 @@ export const Workflow: React.FC<WorkflowProps> = ({ onOpenInstantModal }) => {
   const steps = [
     {
       num: '01',
-      title: 'Моментальная заявка за 1 минуту',
+      title: 'Бриф работодателя за 1 минуту',
       time: '15 минут',
-      desc: 'Вы оставляете Telegram и Email, фиксируем требования к специалисту, стек, вертикали и формат работы (удаленно/офис).',
+      desc: 'Вы как представитель команды оставляете Telegram и Email, фиксируем кого нужно нанять: стек, вертикали и условия для кандидата.',
     },
     {
       num: '02',
@@ -49,7 +49,7 @@ export const Workflow: React.FC<WorkflowProps> = ({ onOpenInstantModal }) => {
             <span>РЕГЛАМЕНТ РАБОТЫ</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight [text-wrap:balance]">
-            Как устроен найм в KOTEL HR от заявки до выхода
+            Как устроен найм сотрудников в вашу команду
           </h2>
           <p className="text-sm text-[#A39AB8] mt-3 font-normal leading-relaxed max-w-xl mx-auto">
             Без потери времени и бесконечных согласований. Мы ценим скорость арбитражных связок.
@@ -97,10 +97,10 @@ export const Workflow: React.FC<WorkflowProps> = ({ onOpenInstantModal }) => {
         <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-r from-[#1A142E] via-[#1F1738] to-[#141022] border border-[#8B5CF6]/40 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
           <div className="text-center md:text-left">
             <h3 className="text-xl sm:text-2xl font-black text-white mb-2">
-              Готовы запустить поиск под вашу команду?
+              Готовы усилить команду проверенными кадрами?
             </h3>
             <p className="text-xs sm:text-sm text-[#E5E0F5]">
-              Оставьте Telegram и Email — покажем первые проверенные профили за 3–5 дней.
+              Оставьте контакты работодателя — покажем первых кандидатов в ваш штат за 3–5 дней.
             </p>
           </div>
 
@@ -109,7 +109,7 @@ export const Workflow: React.FC<WorkflowProps> = ({ onOpenInstantModal }) => {
             className="px-8 py-4 text-xs sm:text-sm font-black text-[#0B0813] bg-[#97D700] hover:bg-[#85be00] rounded-xl transition-all shadow-lg shadow-[#97D700]/25 whitespace-nowrap cursor-pointer flex items-center gap-2 hover:scale-[1.02]"
           >
             <Sparkles className="w-4 h-4" />
-            <span>Оставить моментальную заявку</span>
+            <span>Нанять сотрудников в штат</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>

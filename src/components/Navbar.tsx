@@ -36,7 +36,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInstantModal }) => {
               </span>
             </div>
             <span className="text-[10px] sm:text-[11px] font-medium text-[#F7CED7] tracking-wide hidden xs:inline-block">
-              Рекрутинг для арбитража
+              B2B-найм в iGaming
             </span>
           </div>
         </a>
@@ -83,7 +83,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInstantModal }) => {
             className="px-5 py-2.5 text-xs font-extrabold text-[#0B0813] bg-[#97D700] hover:bg-[#85be00] rounded-xl transition-all shadow-lg shadow-[#97D700]/20 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2 min-h-[42px]"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#0B0813]" />
-            <span>Оставить заявку</span>
+            <span>Нанять в команду</span>
           </button>
         </div>
 
@@ -93,7 +93,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInstantModal }) => {
             onClick={() => onOpenInstantModal(undefined, 'Быстрая заявка')}
             className="px-3.5 py-2 text-xs font-bold text-[#0B0813] bg-[#97D700] rounded-xl whitespace-nowrap shrink-0 min-h-[38px] flex items-center justify-center shadow-md shadow-[#97D700]/20 active:scale-95"
           >
-            Заявка
+            Нанять
           </button>
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -156,7 +156,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInstantModal }) => {
               className="w-full py-3.5 text-xs font-bold text-[#0B0813] bg-[#97D700] hover:bg-[#85be00] rounded-xl flex items-center justify-center gap-2 min-h-[44px] shadow-lg shadow-[#97D700]/25 active:scale-98"
             >
               <Sparkles className="w-4 h-4" />
-              <span>Оставить заявку (Telegram + Email)</span>
+              <span>Нанять в команду (B2B)</span>
             </button>
           </div>
         </div>

@@ -15,25 +15,25 @@ export const Directions: React.FC<DirectionsProps> = ({ onOpenInstantModal }) =>
     <section id="directions" className="py-16 md:py-28 bg-[#0D0A17] border-b border-[#8B5CF6]/20 overflow-hidden w-full max-w-full">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Banner about verticals */}
+        {/* Banner about iGaming specialization */}
         <div className="p-6 sm:p-7 rounded-2xl bg-[#1A142E] border border-[#8B5CF6]/30 mb-14 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl transition-all duration-300 hover:border-[#8B5CF6]/50">
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#97D700] uppercase mb-1">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>ОПЫТ В ЛЮБОЙ ВЕРТИКАЛИ</span>
+              <span>ПРОФИЛЬНАЯ ВЕРТИКАЛЬ: IGAMING</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-extrabold text-white">
-              Работаем с любыми вертикалями — включая самые тяжелые и нестандартные
+              Закрываем любые позиции в iGaming (Gambling &amp; Betting) — от соло-байеров до C-Level
             </h3>
             <p className="text-xs sm:text-sm text-[#E5E0F5]/85 mt-1.5 leading-relaxed">
-              У каждой команды свои связки и специфика: iGaming, Gambling, Betting, FinTech, E-com, мобильные приложения, серые и сложные темы с жесткой модерацией. У нас есть база специалистов под любые требования.
+              Глубоко понимаем специфику гемблинга и беттинга: заливы на PWA и Webview, модели CPA/RevShare, оптимизация под FTD/Reg2Dep, обход жесткой модерации FB/Google/ASO и работа с Tier-1, LatAm и Азией.
             </p>
           </div>
           <button
             onClick={() => onOpenInstantModal('Любая сложная вертикаль')}
             className="w-full md:w-auto px-6 py-3 text-xs font-black text-[#0B0813] bg-[#97D700] hover:bg-[#85be00] rounded-xl transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 shadow-lg shadow-[#97D700]/20 cursor-pointer text-center justify-center"
           >
-            Сварить команду под мою вертикаль
+            Подобрать команду в iGaming
           </button>
         </div>
 
@@ -41,14 +41,14 @@ export const Directions: React.FC<DirectionsProps> = ({ onOpenInstantModal }) =>
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="max-w-2xl">
             <div className="text-xs font-mono font-bold text-[#F7CED7] uppercase tracking-wider mb-2">
-              НАПРАВЛЕНИЯ ПОДБОРА
+              НАПРАВЛЕНИЯ B2B-НАЙМА В IGAMING
             </div>
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight [text-wrap:balance]">
-              Поможем с любым направлением в арбитраже и digital
+              Кого мы найдем в вашу iGaming-команду и под какие задачи
             </h2>
           </div>
           <p className="text-sm text-[#A39AB8] max-w-md font-normal leading-relaxed">
-            Вам не нужно искать разных рекрутеров под сорсы, код или менеджмент. KOTEL HR закрывает потребности команды комплексно.
+            Вам не нужно искать разных рекрутеров. KOTEL HR закрывает позиции внутри вашего гемблинг-холдинга, ПП или байерского отдела под ключ.
           </p>
         </div>
 
@@ -76,7 +76,7 @@ export const Directions: React.FC<DirectionsProps> = ({ onOpenInstantModal }) =>
               </div>
 
               <p className="text-xs text-[#E5E0F5]/85 leading-relaxed mb-6 font-normal">
-                Подбираем специалистов под FB, Google Ads (Search/UAC), TikTok, In-App, ASO, SEO и PPC. Проверяем реальные выгрузки из Keitaro/Binom, опыт со спендами и соответствие вашим гео.
+                Подбираем iGaming-специалистов под FB, Google Ads (Search/UAC), TikTok, In-App, ASO, SEO и PPC. Проверяем реальные выгрузки из Keitaro/Binom, спенды, объем FTD и соответствие вашим гео.
               </p>
 
               <div className="space-y-1.5 pt-4 border-t border-white/10 mb-6">
@@ -96,7 +96,7 @@ export const Directions: React.FC<DirectionsProps> = ({ onOpenInstantModal }) =>
               onClick={() => onOpenInstantModal('Media Buying & Залив трафика')}
               className="w-full py-3 px-4 rounded-xl bg-[#1A142E] hover:bg-[#231A3F] border border-[#8B5CF6]/40 text-xs font-bold text-[#F7CED7] hover:text-white transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer shadow-sm hover:shadow-md"
             >
-              <span>Подобрать в это направление</span>
+              <span>Найти специалиста в команду</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#97D700] group-hover:translate-x-1 transition-transform duration-200" />
             </button>
           </div>
@@ -122,7 +122,7 @@ export const Directions: React.FC<DirectionsProps> = ({ onOpenInstantModal }) =>
               </div>
 
               <p className="text-xs text-[#E5E0F5]/85 leading-relaxed mb-6 font-normal">
-                Когда нужно быстро зайти в новую вертикаль или масштабировать связку: формируем слаженную команду с тимлидом, байерами, фарм-отделом и саппортом.
+                Когда нужно быстро масштабировать гемблинг/беттинг-отдел или зайти на новое ГЕО: формируем слаженную iGaming-команду с тимлидом, байерами, фарм-отделом и саппортом.
               </p>
 
               <div className="space-y-1.5 pt-4 border-t border-white/10 mb-6">
@@ -188,7 +188,7 @@ export const Directions: React.FC<DirectionsProps> = ({ onOpenInstantModal }) =>
               onClick={() => onOpenInstantModal('Технический Dev под арбитраж')}
               className="w-full py-3 px-4 rounded-xl bg-[#1A142E] hover:bg-[#231A3F] border border-[#8B5CF6]/40 text-xs font-bold text-[#F7CED7] hover:text-white transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer shadow-sm hover:shadow-md"
             >
-              <span>Подобрать в это направление</span>
+              <span>Найти специалиста в команду</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#97D700] group-hover:translate-x-1 transition-transform duration-200" />
             </button>
           </div>
@@ -234,7 +234,7 @@ export const Directions: React.FC<DirectionsProps> = ({ onOpenInstantModal }) =>
               onClick={() => onOpenInstantModal('Affiliate & Business Development')}
               className="w-full py-3 px-4 rounded-xl bg-[#1A142E] hover:bg-[#231A3F] border border-[#8B5CF6]/40 text-xs font-bold text-[#F7CED7] hover:text-white transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer shadow-sm hover:shadow-md"
             >
-              <span>Подобрать в это направление</span>
+              <span>Найти специалиста в команду</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#97D700] group-hover:translate-x-1 transition-transform duration-200" />
             </button>
           </div>
@@ -254,7 +254,7 @@ export const Directions: React.FC<DirectionsProps> = ({ onOpenInstantModal }) =>
               </div>
 
               <h3 className="text-lg font-bold text-white mb-2 leading-snug group-hover:text-[#97D700] transition-colors duration-200">
-                Тяжелые и серые вертикали?
+                Сложные ГЕО и связки в iGaming?
               </h3>
 
               <div className="text-xs font-semibold text-[#97D700] mb-3">
@@ -262,7 +262,7 @@ export const Directions: React.FC<DirectionsProps> = ({ onOpenInstantModal }) =>
               </div>
 
               <p className="text-xs text-[#E5E0F5] leading-relaxed mb-6 font-normal">
-                Хедхантинг байеров с редкими сорсами, поиск команд под сложные схемы залива или закрытые продукты. Знаем, как найти тех, кого нет на HeadHunter и в открытых чатах.
+                Хедхантинг iGaming-байеров с редкими сорсами (SEO/PPC/ASO/In-App), поиск команд под крипто-казино, закрытые Tier-1/LatAm продукты и жесткую модерацию. Находим тех, кого нет на HH и в чатах.
               </p>
 
               <div className="p-3.5 rounded-xl bg-[#0B0813]/85 border border-[#8B5CF6]/30 text-xs text-[#F7CED7] mb-6 font-mono space-y-1.5">
@@ -331,7 +331,7 @@ export const Directions: React.FC<DirectionsProps> = ({ onOpenInstantModal }) =>
               onClick={() => onOpenInstantModal('Executive Search & C-Level')}
               className="w-full py-3 px-4 rounded-xl bg-[#1A142E] hover:bg-[#231A3F] border border-[#8B5CF6]/40 text-xs font-bold text-[#F7CED7] hover:text-white transition-all duration-300 ease-out hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer shadow-sm hover:shadow-md"
             >
-              <span>Подобрать в это направление</span>
+              <span>Найти специалиста в команду</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#97D700] group-hover:translate-x-1 transition-transform duration-200" />
             </button>
           </div>

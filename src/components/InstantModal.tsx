@@ -25,6 +25,9 @@ export const InstantModal: React.FC<InstantModalProps> = ({
   const [email, setEmail] = useState('');
   const [role, setRole] = useState('');
   const [comment, setComment] = useState('');
+  const [isEmployer, setIsEmployer] = useState(false);
+  const [employerError, setEmployerError] = useState(false);
+  const [showCandidateNotice, setShowCandidateNotice] = useState(false);
   const [tgError, setTgError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -41,6 +44,8 @@ export const InstantModal: React.FC<InstantModalProps> = ({
       setComment(presetTitle);
     }
     setTgError(null);
+    setEmployerError(false);
+    setShowCandidateNotice(false);
   }, [presetDirection, presetTitle, isOpen]);
 
   // Lock body scroll when modal is open to prevent background wobble
@@ -69,6 +74,12 @@ export const InstantModal: React.FC<InstantModalProps> = ({
     setTgError(null);
 
     if (!email.trim()) return;
+
+    if (!isQuestionMode && !isEmployer) {
+      setEmployerError(true);
+      return;
+    }
+    setEmployerError(false);
 
     // Определяем точное название источника заявки
     let modalSource = 'Модалка (Быстрая заявка)';
@@ -102,6 +113,9 @@ export const InstantModal: React.FC<InstantModalProps> = ({
     setEmail('');
     setRole('');
     setComment('');
+    setIsEmployer(false);
+    setEmployerError(false);
+    setShowCandidateNotice(false);
     setTgError(null);
     onClose();
   };
@@ -167,15 +181,17 @@ export const InstantModal: React.FC<InstantModalProps> = ({
             {/* Header Tag */}
             <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#1A142E] border border-[#97D700]/30 text-[#97D700] text-[10px] sm:text-[11px] font-mono font-bold uppercase mb-3">
               <Sparkles className="w-3.5 h-3.5 text-[#97D700]" />
-              <span>{isQuestionMode ? 'КОНСУЛЬТАЦИЯ' : 'БЫСТРАЯ ЗАЯВКА'}</span>
+              <span>{isQuestionMode ? 'ВОПРОС ПО НАЙМУ (B2B)' : 'ЗАЯВКА ОТ РАБОТОДАТЕЛЯ (B2B)'}</span>
             </div>
 
             <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight mb-2 pr-10">
-              {isQuestionMode ? 'Задать вопрос KOTEL HR' : 'Оставить заявку на подбор'}
+              {isQuestionMode ? 'Задать вопрос по найму в iGaming' : 'Найти iGaming-сотрудников в штат'}
             </h2>
 
             <p className="text-xs text-[#A39AB8] mb-5 leading-relaxed">
-              Укажите ваш Telegram и почту. Мы скоро свяжемся с вами для ответа на все вопросы и обсуждения задачи.
+              {isQuestionMode
+                ? 'Укажите контакты руководителя/HR. Ответим на вопросы по срокам, проверке статов iGaming-кандидатов и условиям договора.'
+                : 'Укажите ваш Telegram и корпоративную почту — обсудим кого нужно нанять в вашу iGaming-команду и через 3–5 дней покажем проверенных кандидатов.'}
             </p>
 
             {/* Quick Form */}
@@ -207,7 +223,7 @@ export const InstantModal: React.FC<InstantModalProps> = ({
 
               <div>
                 <label className="block text-xs font-mono font-bold text-[#F7CED7] uppercase mb-1.5">
-                  Рабочий Email*
+                  Корпоративный Email*
                 </label>
                 <input
                   type="email"
@@ -224,12 +240,12 @@ export const InstantModal: React.FC<InstantModalProps> = ({
 
               <div>
                 <label className="block text-xs font-mono font-bold text-[#A39AB8] uppercase mb-1.5">
-                  Направление или тема (необязательно)
+                  Кого нужно найти в команду (необязательно)
                 </label>
                 <input
                   type="text"
                   name="direction"
-                  placeholder="Например: Media Buyer, Dev, Команда или вопрос"
+                  placeholder="Например: нужен Senior FB Buyer на гемблу в iGaming-команду"
                   value={role}
                   onChange={(e) => setRole(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl bg-[#0B0813] text-white border border-[#8B5CF6]/20 focus:border-[#97D700] focus:outline-none text-base sm:text-xs placeholder:text-[#A39AB8]/50"
@@ -238,16 +254,49 @@ export const InstantModal: React.FC<InstantModalProps> = ({
 
               <div>
                 <label className="block text-xs font-mono font-bold text-[#A39AB8] uppercase mb-1.5">
-                  Детали или вопрос
+                  Требования к кандидату или вопрос
                 </label>
                 <textarea
                   rows={2}
-                  placeholder="Напишите ваш вопрос или требования к специалисту..."
+                  placeholder="Опишите гео, сорсы (FB/Google/ASO/PWA), спенды по iGaming или задайте вопрос..."
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl bg-[#0B0813] text-white border border-[#8B5CF6]/20 focus:border-[#97D700] focus:outline-none text-base sm:text-xs placeholder:text-[#A39AB8]/50 resize-none"
                 />
               </div>
+
+              {!isQuestionMode && (
+                <div>
+                  <label
+                    className={`flex items-start gap-2.5 p-2.5 rounded-xl border cursor-pointer transition-colors ${
+                      employerError
+                        ? 'bg-rose-950/30 border-rose-400/70'
+                        : isEmployer
+                        ? 'bg-[#1A142E]/80 border-[#97D700]/50'
+                        : 'bg-[#0B0813] border-[#8B5CF6]/25 hover:border-[#8B5CF6]/50'
+                    }`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={isEmployer}
+                      onChange={(e) => {
+                        setIsEmployer(e.target.checked);
+                        if (e.target.checked) setEmployerError(false);
+                      }}
+                      className="mt-0.5 w-4 h-4 accent-[#97D700] rounded shrink-0 cursor-pointer"
+                    />
+                    <span className="text-[11px] sm:text-xs text-[#E5E0F5] leading-snug">
+                      Я <b className="text-white">работодатель / нанимаю в команду</b> <span className="text-[#A39AB8]">(не ищу работу)</span>
+                    </span>
+                  </label>
+                  {employerError && (
+                    <div className="flex items-center gap-1.5 text-[11px] text-rose-400 mt-1.5 font-medium">
+                      <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                      <span>Подтвердите, что нанимаете сотрудников (соискателям вакансии не подбираем).</span>
+                    </div>
+                  )}
+                </div>
+              )}
 
               <div className="pt-2">
                 <button
@@ -260,11 +309,28 @@ export const InstantModal: React.FC<InstantModalProps> = ({
                       ? 'Отправляем...'
                       : isQuestionMode
                       ? 'Отправить вопрос · Скоро свяжемся'
-                      : 'Отправить заявку · Скоро свяжемся'}
+                      : 'Получить кандидатов в штат · 15–30 мин'}
                   </span>
                   <ArrowRight className="w-4 h-4 text-[#0B0813]" />
                 </button>
               </div>
+
+              {!isQuestionMode && (
+                <div className="text-center">
+                  <button
+                    type="button"
+                    onClick={() => setShowCandidateNotice((prev) => !prev)}
+                    className="text-[11px] text-[#A39AB8] hover:text-[#F7CED7] underline decoration-dotted cursor-pointer transition-colors"
+                  >
+                    Вы специалист и ищете работу? Нажмите сюда
+                  </button>
+                  {showCandidateNotice && (
+                    <div className="mt-2 p-2.5 rounded-xl bg-[#1A142E] border border-amber-400/40 text-left text-[11px] text-[#E5E0F5] leading-relaxed">
+                      <b className="text-amber-300">Только для работодателей:</b> через этот сайт мы принимаем заказы от владельцев команд и компаний на поиск персонала. Резюме соискателей и отклики на работу здесь не рассматриваются.
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Confidentiality Guarantee */}
               <div className="p-3 rounded-xl bg-[#0B0813] border border-[#8B5CF6]/20">

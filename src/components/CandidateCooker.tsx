@@ -13,11 +13,13 @@ interface CandidateCookerProps {
 }
 
 export const CandidateCooker: React.FC<CandidateCookerProps> = ({ onSuccessSubmit }) => {
-  const [selectedRole, setSelectedRole] = useState('Solo Media Buyer (FB/Google/ASO)');
-  const [verticalType, setVerticalType] = useState('iGaming, Gambling & Betting');
+  const [selectedRole, setSelectedRole] = useState('Solo Media Buyer iGaming (FB/Google/ASO)');
+  const [verticalType, setVerticalType] = useState('iGaming: Gambling & Online Casino');
   const [urgency, setUrgency] = useState('Срочно: первые кандидаты за 3–5 дней');
   const [telegram, setTelegram] = useState('');
   const [email, setEmail] = useState('');
+  const [isEmployer, setIsEmployer] = useState(false);
+  const [employerError, setEmployerError] = useState(false);
   const [tgError, setTgError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -33,6 +35,12 @@ export const CandidateCooker: React.FC<CandidateCookerProps> = ({ onSuccessSubmi
     setTgError(null);
 
     if (!email.trim()) return;
+
+    if (!isEmployer) {
+      setEmployerError(true);
+      return;
+    }
+    setEmployerError(false);
 
     setLoading(true);
 
@@ -72,13 +80,13 @@ export const CandidateCooker: React.FC<CandidateCookerProps> = ({ onSuccessSubmi
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1A142E] border border-[#8B5CF6]/40 text-[#F7CED7] text-[10px] sm:text-xs font-mono font-bold uppercase mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#97D700]" />
-            <span>ИНТЕРАКТИВНЫЙ КОНФИГУРАТОР</span>
+            <span>КОНФИГУРАТОР НАЙМА В IGAMING (B2B)</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight [text-wrap:balance]">
-            Собрать идеального кандидата в Котел
+            Кого нужно нанять в вашу iGaming-команду?
           </h2>
           <p className="text-xs sm:text-sm text-[#E5E0F5]/85 mt-2 sm:mt-3 leading-relaxed max-w-xl mx-auto">
-            Выберите ключевые ингредиенты под вашу задачу. Мы подключим закрытую базу и свяжемся с вами для согласования профиля.
+            Выберите параметры будущего сотрудника для вашего гемблинг/беттинг отдела. Мы подберем кандидатов из закрытой базы и покажем проверенные статы.
           </p>
         </div>
 
@@ -106,16 +114,16 @@ export const CandidateCooker: React.FC<CandidateCookerProps> = ({ onSuccessSubmi
               <div>
                 <label className="block text-xs font-mono font-bold text-[#F7CED7] uppercase tracking-wider mb-2.5 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#97D700]" />
-                  <span>1. ИНГРЕДИЕНТ: Какая роль вам требуется?</span>
+                  <span>1. ИНГРЕДИЕНТ: Какого специалиста нанимаете в штат?</span>
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5">
                   {[
-                    'Solo Media Buyer (FB/Google/ASO)',
-                    'Team Lead медиабаинг-команды',
-                    'Сборка готовой команды под ключ',
-                    'iOS / Android Webview Dev',
-                    'Affiliate / BizDev Manager',
-                    'C-Level (CMO, COO, CBDO)',
+                    'Solo Media Buyer iGaming (FB/Google/ASO)',
+                    'Team Lead iGaming-команды',
+                    'Сборка готовой iGaming-команды под ключ',
+                    'iOS / Android Webview & PWA Dev',
+                    'Affiliate / BizDev (iGaming / CPA)',
+                    'C-Level в iGaming (CMO, COO, CBDO)',
                   ].map((role) => (
                     <button
                       key={role}
@@ -137,13 +145,13 @@ export const CandidateCooker: React.FC<CandidateCookerProps> = ({ onSuccessSubmi
               <div>
                 <label className="block text-xs font-mono font-bold text-[#F7CED7] uppercase tracking-wider mb-2.5 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#8B5CF6]" />
-                  <span>2. ИНГРЕДИЕНТ: Специфика вертикали</span>
+                  <span>2. ИНГРЕДИЕНТ: Направление внутри iGaming</span>
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5">
                   {[
-                    'iGaming, Gambling & Betting',
-                    'Тяжелая со сложной модерацией',
-                    'Mobile Apps / Webview & редкие ГЕО',
+                    'iGaming: Gambling & Online Casino',
+                    'iGaming: Betting, Sport & Esports',
+                    'iGaming: Tier-1 / LatAm & сложная модерация',
                   ].map((vert) => (
                     <button
                       key={vert}
@@ -165,7 +173,7 @@ export const CandidateCooker: React.FC<CandidateCookerProps> = ({ onSuccessSubmi
               <div>
                 <label className="block text-xs font-mono font-bold text-[#F7CED7] uppercase tracking-wider mb-2.5 flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full bg-[#F7CED7]" />
-                  <span>3. ИНГРЕДИЕНТ: Сроки запуска</span>
+                  <span>3. ИНГРЕДИЕНТ: Как срочно нужен сотрудник?</span>
                 </label>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-2.5">
                   {[
@@ -204,7 +212,7 @@ export const CandidateCooker: React.FC<CandidateCookerProps> = ({ onSuccessSubmi
               {/* Instant Contact Submission */}
               <div className="p-4 sm:p-6 rounded-2xl bg-[#0B0813] border border-[#8B5CF6]/30">
                 <div className="flex flex-wrap items-center justify-between mb-3 text-xs font-mono font-bold text-[#F7CED7] gap-1">
-                  <span>КУДА ПРИСЛАТЬ РЕЗУЛЬТАТ:</span>
+                  <span>КУДА ПРИСЛАТЬ ОТОБРАННЫХ КАНДИДАТОВ:</span>
                   <span className="text-[#97D700]">ОТВЕТИМ ЗА 15–30 МИНУТ</span>
                 </div>
 
@@ -238,7 +246,7 @@ export const CandidateCooker: React.FC<CandidateCookerProps> = ({ onSuccessSubmi
                       autoComplete="email"
                       inputMode="email"
                       required
-                      placeholder="Рабочий Email*"
+                      placeholder="Корпоративный Email*"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       className="w-full px-4 py-3 rounded-xl bg-[#141022] text-white border border-[#8B5CF6]/30 focus:border-[#97D700] focus:ring-1 focus:ring-[#97D700] focus:outline-none text-base sm:text-sm placeholder:text-[#A39AB8]/60"
@@ -246,13 +254,43 @@ export const CandidateCooker: React.FC<CandidateCookerProps> = ({ onSuccessSubmi
                   </div>
                 </div>
 
+                {/* Mandatory B2B confirmation checkbox */}
+                <label
+                  className={`flex items-start gap-2.5 p-3 rounded-xl border cursor-pointer transition-colors mb-3 ${
+                    employerError
+                      ? 'bg-rose-950/30 border-rose-400/70'
+                      : isEmployer
+                      ? 'bg-[#1A142E]/80 border-[#97D700]/50'
+                      : 'bg-[#141022] border-[#8B5CF6]/25 hover:border-[#8B5CF6]/50'
+                  }`}
+                >
+                  <input
+                    type="checkbox"
+                    checked={isEmployer}
+                    onChange={(e) => {
+                      setIsEmployer(e.target.checked);
+                      if (e.target.checked) setEmployerError(false);
+                    }}
+                    className="mt-0.5 w-4 h-4 accent-[#97D700] rounded shrink-0 cursor-pointer"
+                  />
+                  <span className="text-xs text-[#E5E0F5] leading-snug">
+                    Подтверждаю, что <b className="text-white">нанимаю сотрудника в свою команду / проект</b> <span className="text-[#A39AB8]">(не ищу работу)</span>
+                  </span>
+                </label>
+                {employerError && (
+                  <div className="flex items-center gap-1.5 text-[11px] text-rose-400 mb-3 font-medium">
+                    <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                    <span>Отметьте подтверждение: этот сервис только для работодателей.</span>
+                  </div>
+                )}
+
                 <button
                   type="submit"
                   disabled={loading}
                   className="w-full py-4 px-6 rounded-xl bg-[#97D700] hover:bg-[#85be00] text-[#0B0813] font-black text-sm sm:text-base transition-all shadow-lg shadow-[#97D700]/25 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98] min-h-[48px]"
                 >
                   <Sparkles className="w-5 h-5 text-[#0B0813]" />
-                  <span>{loading ? 'Отправляем...' : 'Сварить команду · Скоро свяжемся'}</span>
+                  <span>{loading ? 'Отправляем...' : 'Подобрать кандидатов в штат · 15–30 мин'}</span>
                   <ArrowRight className="w-5 h-5 text-[#0B0813]" />
                 </button>
 
