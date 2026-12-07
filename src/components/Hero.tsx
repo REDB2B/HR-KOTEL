@@ -249,12 +249,12 @@ export const Hero: React.FC<HeroProps> = () => {
             </div>
           </motion.div>
 
-          {/* Right Column: Kotel Visual */}
+          {/* Right Column: Leather + Liquid Glass Showcase */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
+            initial={{ opacity: 0, scale: 0.98 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex flex-col items-center justify-center relative w-full overflow-hidden py-2"
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 flex flex-col items-center justify-center relative w-full py-2"
           >
             <CauldronAnimation />
           </motion.div>

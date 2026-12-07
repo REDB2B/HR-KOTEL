@@ -72,9 +72,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInstantModal }) => {
 
         {/* Actions (Desktop) */}
         <div className="hidden sm:flex items-center gap-3 shrink-0">
-          <span className="px-2.5 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 text-xs font-medium text-white/70">
-            Ru
-          </span>
           <button
             type="button"
             onClick={() => onOpenInstantModal(undefined, 'Заявка на подбор')}
