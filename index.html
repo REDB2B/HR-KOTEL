@@ -34,16 +34,29 @@
     <!-- Canonical (SEO) -->
     <link rel="canonical" href="https://hrkotel.sbs/" />
 
+    <!-- Theme & Color Scheme -->
+    <meta name="theme-color" content="#000000" />
+    <meta name="color-scheme" content="dark" />
+
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
 
-    <!-- Шрифты Google -->
+    <!-- Шрифты Google (как на основном сайте kotel-agency.online: Unbounded + Inter) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Критические стили первого кадра (#000000 чтобы исключить белую вспышку до загрузки бандла) -->
+    <style>
+      html, body {
+        background-color: #000000;
+        color: #ffffff;
+        margin: 0;
+      }
+    </style>
 
     <!-- ============================================================
          META PIXEL & ДИНАМИЧЕСКИЙ ПИКСЕЛЬ + CONVERSIONS API (CAPI)

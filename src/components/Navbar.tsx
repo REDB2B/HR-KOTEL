@@ -1,11 +1,6 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import React, { useState } from 'react';
-import { Menu, X, Sparkles } from 'lucide-react';
-import { LOGO_IMAGE_SRC } from '../assets/logoBase64';
+import React, { useEffect, useState } from 'react';
+import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { KotelCauldronMark } from './KotelBrand';
 
 interface NavbarProps {
   onOpenInstantModal: (direction?: string, title?: string) => void;
@@ -13,150 +8,155 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenInstantModal }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 14);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#8B5CF6]/20 bg-[#0B0813]/90 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-3 sm:gap-6">
-        {/* Zone 1: Official Logo + Brand Wordmark */}
+    <header
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+        scrolled
+          ? 'bg-black/80 backdrop-blur-xl border-b border-white/10 shadow-[0_12px_40px_-15px_rgba(0,0,0,0.9)]'
+          : 'bg-black border-b border-white/[0.06]'
+      }`}
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+        {/* Brand */}
         <a
           href="#"
-          className="flex items-center gap-2.5 sm:gap-3 group whitespace-nowrap shrink-0 text-decoration-none"
+          className="flex items-center gap-3 group whitespace-nowrap shrink-0"
+          aria-label="KOTEL HR — наверх"
         >
-          <img
-            src={LOGO_IMAGE_SRC}
-            alt="KOTEL HR Logo"
-            className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl object-cover shadow-md shadow-[#97D700]/25 border border-[#97D700]/40 group-hover:scale-105 transition-transform shrink-0"
-          />
+          <div className="transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-rotate-12">
+            <KotelCauldronMark className="w-8 h-8 sm:w-9 sm:h-9" />
+          </div>
 
           <div className="flex flex-col">
-            <div className="text-lg sm:text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5 sm:gap-2">
-              <span>KOTEL</span>
-              <span className="text-[10px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded bg-[#97D700] text-[#0B0813] font-black tracking-wider uppercase font-mono">
+            <div className="flex items-center gap-2">
+              <span className="font-display-kotel text-base sm:text-lg font-extrabold tracking-tight text-white">
+                KOTEL
+              </span>
+              <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#9DFF00] text-black font-black font-mono tracking-wider uppercase">
                 HR
               </span>
             </div>
-            <span className="text-[10px] sm:text-[11px] font-medium text-[#F7CED7] tracking-wide hidden xs:inline-block">
-              B2B-найм в iGaming
+            <span className="text-[10px] sm:text-[11px] font-medium text-white/55 tracking-wide hidden sm:inline-block">
+              iGaming · B2B-подбор
             </span>
           </div>
         </a>
 
-        {/* Zone 2: Navigation Links (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-8 text-sm font-semibold text-[#E5E0F5]">
-          <a
-            href="#directions"
-            className="hover:text-[#97D700] transition-colors whitespace-nowrap shrink-0"
-          >
-            Направления
+        {/* Navigation Links (Desktop) */}
+        <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-white/75">
+          <a href="#about" className="hover:text-[#9DFF00] whitespace-nowrap">
+            Подход
           </a>
-          <a
-            href="#candidate-cooker"
-            className="hover:text-[#97D700] transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 text-[#F7CED7]"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#97D700]" />
-            <span>Сварить команду</span>
+          <a href="#directions" className="hover:text-[#9DFF00] whitespace-nowrap">
+            Позиции
           </a>
-          <a
-            href="#cases"
-            className="hover:text-[#97D700] transition-colors whitespace-nowrap shrink-0"
-          >
-            Кейсы
+          <a href="#candidate-cooker" className="hover:text-[#9DFF00] whitespace-nowrap">
+            Бриф
           </a>
-          <a
-            href="#workflow"
-            className="hover:text-[#97D700] transition-colors whitespace-nowrap shrink-0"
-          >
-            Как работаем
+          <a href="#workflow" className="hover:text-[#9DFF00] whitespace-nowrap">
+            Этапы
           </a>
-          <a
-            href="#faq"
-            className="hover:text-[#97D700] transition-colors whitespace-nowrap shrink-0"
-          >
-            FAQ
+          <a href="#contacts" className="hover:text-[#9DFF00] whitespace-nowrap">
+            Контакты
           </a>
         </nav>
 
-        {/* Zone 3: Fast Action Button (Desktop) */}
+        {/* Actions (Desktop) */}
         <div className="hidden sm:flex items-center gap-3 shrink-0">
+          <span className="px-2.5 py-1.5 rounded-lg bg-white/[0.06] border border-white/10 text-xs font-medium text-white/70">
+            Ru
+          </span>
           <button
+            type="button"
             onClick={() => onOpenInstantModal(undefined, 'Заявка на подбор')}
-            className="px-5 py-2.5 text-xs font-extrabold text-[#0B0813] bg-[#97D700] hover:bg-[#85be00] rounded-xl transition-all shadow-lg shadow-[#97D700]/20 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-2 min-h-[42px]"
+            className="btn-kotel-green px-5 py-2.5 text-xs font-extrabold uppercase tracking-tight rounded-xl cursor-pointer inline-flex items-center gap-1.5 min-h-[40px]"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#0B0813]" />
-            <span>Нанять в команду</span>
+            <span>Оставить заявку</span>
+            <ArrowUpRight className="w-4 h-4" />
           </button>
         </div>
 
         {/* Mobile menu controls */}
         <div className="flex lg:hidden items-center gap-2 shrink-0">
           <button
+            type="button"
             onClick={() => onOpenInstantModal(undefined, 'Быстрая заявка')}
-            className="px-3.5 py-2 text-xs font-bold text-[#0B0813] bg-[#97D700] rounded-xl whitespace-nowrap shrink-0 min-h-[38px] flex items-center justify-center shadow-md shadow-[#97D700]/20 active:scale-95"
+            className="btn-kotel-green px-3.5 py-2 text-xs font-extrabold rounded-xl whitespace-nowrap min-h-[38px]"
           >
-            Нанять
+            Заявка
           </button>
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="w-10 h-10 flex items-center justify-center text-[#E5E0F5] hover:bg-[#1A142E] rounded-xl border border-[#8B5CF6]/30 active:scale-95 focus:outline-none"
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="w-10 h-10 flex items-center justify-center text-white bg-white/[0.05] hover:bg-white/[0.1] rounded-xl border border-white/10"
             aria-label="Открыть меню навигации"
           >
-            {mobileMenuOpen ? <X className="w-6 h-6 text-[#97D700]" /> : <Menu className="w-6 h-6" />}
+            {mobileMenuOpen ? <X className="w-5 h-5 text-[#9DFF00]" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-[#8B5CF6]/20 bg-[#0B0813]/98 px-5 py-5 space-y-4 shadow-2xl">
-          <div className="flex flex-col gap-1 text-sm font-semibold text-[#E5E0F5]">
+        <div className="lg:hidden border-b border-white/10 bg-[#0A0A0C]/95 backdrop-blur-xl px-5 py-5 space-y-4">
+          <div className="flex flex-col gap-1 text-sm font-medium text-white/85">
+            <a
+              href="#about"
+              onClick={() => setMobileMenuOpen(false)}
+              className="py-2.5 px-3 rounded-lg hover:bg-white/[0.06] hover:text-[#9DFF00]"
+            >
+              Подход
+            </a>
             <a
               href="#directions"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-3 rounded-lg hover:bg-[#1A142E] hover:text-[#97D700] transition-colors"
+              className="py-2.5 px-3 rounded-lg hover:bg-white/[0.06] hover:text-[#9DFF00]"
             >
-              Направления и вертикали
+              Позиции в iGaming
             </a>
             <a
               href="#candidate-cooker"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-3 rounded-lg hover:bg-[#1A142E] hover:text-[#97D700] text-[#F7CED7] flex items-center gap-2 transition-colors"
+              className="py-2.5 px-3 rounded-lg hover:bg-white/[0.06] hover:text-[#9DFF00]"
             >
-              <Sparkles className="w-4 h-4 text-[#97D700]" />
-              <span>Конфигуратор «Сварить команду»</span>
-            </a>
-            <a
-              href="#cases"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-3 rounded-lg hover:bg-[#1A142E] hover:text-[#97D700] transition-colors"
-            >
-              Кейсы и цифры
+              Быстрый бриф
             </a>
             <a
               href="#workflow"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-3 rounded-lg hover:bg-[#1A142E] hover:text-[#97D700] transition-colors"
+              className="py-2.5 px-3 rounded-lg hover:bg-white/[0.06] hover:text-[#9DFF00]"
             >
-              Схема работы
+              Этапы найма
             </a>
             <a
-              href="#faq"
+              href="#contacts"
               onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-3 rounded-lg hover:bg-[#1A142E] hover:text-[#97D700] transition-colors"
+              className="py-2.5 px-3 rounded-lg hover:bg-white/[0.06] hover:text-[#9DFF00]"
             >
-              Вопросы и ответы
+              Контакты
             </a>
           </div>
 
-          <div className="pt-2 border-t border-[#8B5CF6]/20">
+          <div className="pt-2 border-t border-white/10">
             <button
+              type="button"
               onClick={() => {
                 setMobileMenuOpen(false);
                 onOpenInstantModal(undefined, 'Мобильная заявка');
               }}
-              className="w-full py-3.5 text-xs font-bold text-[#0B0813] bg-[#97D700] hover:bg-[#85be00] rounded-xl flex items-center justify-center gap-2 min-h-[44px] shadow-lg shadow-[#97D700]/25 active:scale-98"
+              className="btn-kotel-green w-full py-3.5 text-xs font-extrabold uppercase rounded-xl flex items-center justify-center gap-2 min-h-[44px]"
             >
-              <Sparkles className="w-4 h-4" />
-              <span>Нанять в команду (B2B)</span>
+              <span>Связаться с менеджером</span>
+              <ArrowUpRight className="w-4 h-4" />
             </button>
           </div>
         </div>

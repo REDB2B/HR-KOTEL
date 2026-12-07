@@ -1,40 +1,46 @@
 @import "tailwindcss";
 
 /* ============================================================
-   ДИЗАЙН-ТОКЕНЫ — KOTEL HR
+   ДИЗАЙН-ТОКЕНЫ — KOTEL HR (Стиль kotel-agency.online + Pistachio)
+   Правило цвета 60 / 30 / 10:
+   - 60% База:       #000000 / #050506 (Глубокий обсидиан)
+   - 30% Поверхности: #0D0D10 (Leather Texture) + #141417 / Liquid Glass
+   - 10% Акцент:     #9DFF00 / #A8E838 (Kotel Pistachio-Lime)
    ============================================================ */
 :root {
-  --pantone-lime: #97d700;       /* PANTONE 375 C — акцент */
-  --pantone-forest: #154734;     /* PANTONE 3435 C — тёмно-зелёный */
-  --pantone-pink: #f7ced7;       /* PANTONE 706 C — нежно-розовый */
-  --witch-purple: #8b5cf6;       /* Мистический фиолетовый */
-  --witch-purple-deep: #2e1065;
-  --bg-dark: #0b0813;            /* Основной фон */
-  --bg-surface: #141022;         /* Карточки */
-  --bg-surface-elevated: #1d1730;
-  --text-primary: #ffffff;
-  --text-secondary: #e5e0f5;
-  --text-muted: #a39ab8;
+  --kotel-bg: #000000;
+  --kotel-leather: #0d0d10;
+  --kotel-panel: #141417;
+  --kotel-glass: rgba(24, 24, 28, 0.56);
+  --kotel-pistachio: #9dff00;
+  --kotel-pistachio-soft: #b4f548;
+  --kotel-pistachio-hi: #c2ff60;
+  --kotel-pistachio-deep: #68a800;
+  --kotel-text: #ffffff;
+  --kotel-muted: #8a8a93;
+  --ease-kotel: cubic-bezier(0.16, 1, 0.3, 1); /* Быстрый старт, плавная затяжная доводка */
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Unbounded', 'Inter', system-ui, sans-serif;
 }
 
 /* ============================================================
-   БАЗОВЫЕ СТИЛИ (Строго без горизонтального скролла на мобильных)
+   БАЗОВЫЕ СТИЛИ (Мгновенный отклик, без горизонтального скролла)
    ============================================================ */
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-dark);
-  color: var(--text-primary);
-  overflow-x: hidden;
+  background-color: var(--kotel-bg);
+  color: var(--kotel-text);
+  overflow-x: clip;
   max-width: 100vw;
   width: 100%;
+  color-scheme: dark;
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont,
-    'Segoe UI', Roboto, sans-serif;
-  background-color: var(--bg-dark);
-  color: var(--text-primary);
-  overflow-x: hidden;
+  font-family: var(--font-body);
+  background-color: var(--kotel-bg);
+  color: var(--kotel-text);
+  overflow-x: clip;
   max-width: 100vw;
   width: 100%;
   position: relative;
@@ -42,26 +48,157 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Фиксация контейнеров */
 section {
   max-width: 100vw;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
-/* ============================================================
-   ПЛАВНЫЕ ПЕРЕХОДЫ
-   ============================================================ */
+::selection {
+  background: var(--kotel-pistachio);
+  color: #000000;
+}
+
+/* Мгновенный отклик элементов управления (ускорение в начале, плавное затухание) */
 button,
 a,
 input,
 select,
 textarea {
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 0.35s var(--ease-kotel),
+    background-color 0.25s var(--ease-kotel),
+    border-color 0.25s var(--ease-kotel),
+    box-shadow 0.4s var(--ease-kotel),
+    filter 0.25s linear,
+    color 0.2s linear;
   -webkit-tap-highlight-color: transparent;
 }
 
 button:active {
-  transform: scale(0.98);
+  transform: scale(0.985);
+}
+
+/* ============================================================
+   ТИПОГРАФИКА KOTEL DISPLAY
+   ============================================================ */
+.font-display-kotel {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.display-gradient {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  background: linear-gradient(95deg, #ffffff 10%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ============================================================
+   ТЕКСТУРА: LIQUID GLASS (Жидкое стекло с преломлением)
+   ============================================================ */
+.liquid-glass,
+.glass-card {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(32, 33, 38, 0.62) 0%,
+    rgba(16, 17, 20, 0.72) 55%,
+    rgba(22, 26, 20, 0.64) 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  backdrop-filter: blur(22px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 0 rgba(157, 255, 0, 0.08),
+    0 20px 50px -15px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+.liquid-glass::before,
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 70% at 12% 0%,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(157, 255, 0, 0.04) 35%,
+    transparent 65%
+  );
+}
+
+.liquid-glass-interactive:hover,
+.glass-card:hover {
+  border-color: rgba(157, 255, 0, 0.35);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 0 rgba(157, 255, 0, 0.18),
+    0 24px 60px -15px rgba(0, 0, 0, 0.9),
+    0 0 32px -12px rgba(157, 255, 0, 0.18);
+}
+
+/* ============================================================
+   ТЕКСТУРА: LEATHER TEXTURE (Матовая премиум-кожа)
+   ============================================================ */
+.leather-surface {
+  position: relative;
+  background-color: #0b0b0e;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255, 255, 255, 0.035), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(157, 255, 0, 0.025), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.14  0 0 0 0 0.14  0 0 0 0 0.16  0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.leather-card {
+  position: relative;
+  background-color: #131317;
+  background-image:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.04) 0%, rgba(0, 0, 0, 0.35) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.22  0 0 0 0 0.22  0 0 0 0 0.24  0 0 0 0.16 0'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E");
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 22px rgba(0, 0, 0, 0.7),
+    0 14px 34px -14px rgba(0, 0, 0, 0.85);
+}
+
+.leather-card:hover {
+  border-color: rgba(157, 255, 0, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(157, 255, 0, 0.2),
+    inset 0 0 22px rgba(0, 0, 0, 0.7),
+    0 18px 40px -14px rgba(0, 0, 0, 0.95);
+}
+
+/* Фирменная кнопка Kotel Agency (radial top highlight + Pistachio-Lime) */
+.btn-kotel-green {
+  background: radial-gradient(100% 100% at 50% 0%, #d4ff8a 0%, #9dff00 68%, #85dc00 100%);
+  color: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 10px 30px -10px rgba(157, 255, 0, 0.45);
+}
+
+.btn-kotel-green:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 36px -8px rgba(157, 255, 0, 0.6);
+}
+
+.btn-kotel-dark {
+  background: radial-gradient(100% 100% at 50% 0%, rgba(255, 255, 255, 0.14) 0%, #0d0d10 75%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.btn-kotel-dark:hover {
+  border-color: rgba(157, 255, 0, 0.45);
+  background: radial-gradient(100% 100% at 50% 0%, rgba(157, 255, 0, 0.16) 0%, #141418 75%);
 }
 
 /* ============================================================
@@ -71,19 +208,19 @@ button:active {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0b0813;
+  background: #000000;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2e1065;
+  background: #232329;
   border-radius: 3px;
-  border: 1px solid rgba(151, 215, 0, 0.2);
+  border: 1px solid rgba(157, 255, 0, 0.25);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #4c1d95;
+  background: #9dff00;
 }
 
 /* ============================================================
-   АНИМАЦИИ (Аппаратно-ускоренные через GPU 60-120fps)
+   АНИМАЦИИ (Аппаратно-ускоренные GPU: ускорение в начале, плавный хвост)
    ============================================================ */
 @keyframes cauldron-steam {
   0% {
@@ -132,7 +269,7 @@ button:active {
 
 @keyframes potion-pulse {
   0%, 100% {
-    opacity: 0.95;
+    opacity: 0.92;
   }
   50% {
     opacity: 1;
@@ -148,9 +285,18 @@ button:active {
   }
 }
 
-/* ============================================================
-   CSS-КЛАССЫ АНИМАЦИЙ
-   ============================================================ */
+@keyframes kotel-progress-burst {
+  0% {
+    transform: scaleX(0);
+  }
+  35% {
+    transform: scaleX(0.76);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
 .animate-steam-1,
 .animate-steam-2,
 .animate-steam-3,
@@ -166,38 +312,19 @@ button:active {
   backface-visibility: hidden;
 }
 
-.animate-steam-1 {
-  animation: cauldron-steam 3.2s ease-in-out infinite;
-}
-.animate-steam-2 {
-  animation: cauldron-steam 3.8s ease-in-out 1.2s infinite;
-}
-.animate-steam-3 {
-  animation: cauldron-steam 4.2s ease-in-out 2s infinite;
-}
+.animate-steam-1 { animation: cauldron-steam 3.2s var(--ease-kotel) infinite; }
+.animate-steam-2 { animation: cauldron-steam 3.8s var(--ease-kotel) 1.2s infinite; }
+.animate-steam-3 { animation: cauldron-steam 4.2s var(--ease-kotel) 2s infinite; }
 
-.animate-bubble-1 {
-  animation: bubble-float 2.4s ease-in-out infinite;
-}
-.animate-bubble-2 {
-  animation: bubble-float 2.8s ease-in-out 0.8s infinite;
-}
-.animate-bubble-3 {
-  animation: bubble-float 3.2s ease-in-out 1.5s infinite;
-}
+.animate-bubble-1 { animation: bubble-float 2.4s var(--ease-kotel) infinite; }
+.animate-bubble-2 { animation: bubble-float 2.8s var(--ease-kotel) 0.8s infinite; }
+.animate-bubble-3 { animation: bubble-float 3.2s var(--ease-kotel) 1.5s infinite; }
 
 .animate-stir {
   animation: stir-wand 3.8s ease-in-out infinite;
   transform-origin: top right;
 }
 
-.animate-potion-pulse {
-  animation: potion-pulse 2.5s ease-in-out infinite;
-}
-
-.animate-float-slow {
-  animation: float-badge 3.6s ease-in-out infinite;
-}
-.animate-float-delayed {
-  animation: float-badge 4.2s ease-in-out 1.4s infinite;
-}
+.animate-potion-pulse { animation: potion-pulse 2.5s ease-in-out infinite; }
+.animate-float-slow { animation: float-badge 3.6s ease-in-out infinite; }
+.animate-float-delayed { animation: float-badge 4.2s ease-in-out 1.4s infinite; }

@@ -1,12 +1,10 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import React, { useState } from 'react';
-import { Sparkles, Flame, Zap } from 'lucide-react';
 import { LOGO_IMAGE_SRC } from '../assets/logoBase64';
 
+/**
+ * Центральный визуальный акцент в цветах kotel-agency.online:
+ * Обсидиан (#000 / #141417) + Pistachio-Lime (#9DFF00 / #C2FF60) + Liquid Glass бейджи
+ */
 export const CauldronAnimation: React.FC = () => {
   const [stirringFast, setStirringFast] = useState(false);
 
@@ -16,11 +14,11 @@ export const CauldronAnimation: React.FC = () => {
 
   return (
     <div
-      className="relative w-full max-w-[310px] sm:max-w-[390px] md:max-w-[420px] mx-auto aspect-square flex items-center justify-center select-none cursor-pointer group transition-transform duration-300 active:scale-[0.98]"
+      className="relative w-full max-w-[300px] sm:max-w-[380px] md:max-w-[420px] mx-auto aspect-square flex items-center justify-center select-none cursor-pointer group transition-transform duration-300 active:scale-[0.98]"
       onClick={toggleStirring}
       role="button"
       tabIndex={0}
-      aria-label="Интерактивный котел KOTEL HR: нажмите, чтобы переключить режим варки"
+      aria-label="Интерактивный котел KOTEL HR: нажмите, чтобы переключить режим"
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
@@ -28,86 +26,80 @@ export const CauldronAnimation: React.FC = () => {
         }
       }}
     >
-      {/* Mystic radial ambient aura — GPU composited */}
+      {/* Pistachio radial glow */}
       <div
-        className="absolute inset-0 rounded-full blur-[50px] sm:blur-[70px] pointer-events-none transition-opacity duration-500"
+        className="absolute inset-0 rounded-full blur-[55px] sm:blur-[75px] pointer-events-none transition-opacity duration-500"
         style={{
-          opacity: stirringFast ? 0.9 : 0.5,
+          opacity: stirringFast ? 0.95 : 0.55,
           background: stirringFast
-            ? 'radial-gradient(circle, rgba(151,215,0,0.4) 0%, rgba(139,92,246,0.35) 45%, transparent 75%)'
-            : 'radial-gradient(circle, rgba(151,215,0,0.2) 0%, rgba(139,92,246,0.18) 40%, transparent 70%)',
+            ? 'radial-gradient(circle, rgba(157,255,0,0.42) 0%, rgba(104,168,0,0.22) 48%, transparent 74%)'
+            : 'radial-gradient(circle, rgba(157,255,0,0.22) 0%, rgba(255,255,255,0.06) 45%, transparent 72%)',
         }}
       />
 
-      {/* Floating Recipe Runes (Badges) with mobile-safe positioning */}
-
-      {/* 1. KEY BADGE: + ROI 120%+ */}
-      <div className="absolute top-1 sm:top-2 left-1 sm:left-3 z-30 animate-float-slow pointer-events-none">
+      {/* Floating Liquid Glass Pills (Kotel Agency tag style) */}
+      <div className="absolute top-2 left-1 sm:left-3 z-30 animate-float-slow pointer-events-none">
         <div
-          className={`px-2.5 sm:px-3.5 py-1 sm:py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] font-bold transition-all duration-300 flex items-center gap-1 sm:gap-1.5 backdrop-blur-md ${
+          className={`px-3 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] font-bold transition-all duration-300 flex items-center gap-1.5 ${
             stirringFast
-              ? 'bg-[#97D700] text-[#0B0813] font-black border-2 border-white shadow-[0_0_20px_rgba(151,215,0,0.8)] scale-105 ring-2 ring-[#97D700]'
-              : 'bg-[#1A142E]/95 text-[#97D700] border border-[#97D700]/50 shadow-md shadow-[#97D700]/10'
+              ? 'bg-[#9DFF00] text-black border border-white/50 shadow-[0_0_24px_rgba(157,255,0,0.75)] scale-105'
+              : 'liquid-glass text-[#9DFF00]'
           }`}
         >
-          {stirringFast ? (
-            <Zap className="w-3 h-3 text-[#0B0813] animate-bounce" />
-          ) : (
-            <span className="w-1.5 h-1.5 rounded-full bg-[#97D700] animate-pulse" />
-          )}
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              stirringFast ? 'bg-black animate-ping' : 'bg-[#9DFF00] animate-pulse'
+            }`}
+          />
           <span className="tracking-tight whitespace-nowrap">
-            {stirringFast ? '🔥 + ROI 120%+ АКТИВНО' : '+ ROI 120%+'}
+            {stirringFast ? 'TURBO · ROI 120%+' : '+ ROI 120%+'}
           </span>
         </div>
       </div>
 
-      {/* 2. BADGE: + Senior FB Buyer */}
-      <div className="absolute top-8 sm:top-12 right-1 sm:right-2 z-20 animate-float-delayed pointer-events-none">
+      <div className="absolute top-10 sm:top-12 right-1 sm:right-2 z-20 animate-float-delayed pointer-events-none">
         <div
-          className={`px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full font-mono text-[10px] sm:text-[11px] font-bold transition-all duration-300 flex items-center gap-1 sm:gap-1.5 backdrop-blur-md ${
+          className={`px-3 py-1 rounded-full font-mono text-[10px] sm:text-[11px] font-bold transition-all duration-300 ${
             stirringFast
-              ? 'bg-[#8B5CF6] text-white border border-white shadow-[0_0_16px_rgba(139,92,246,0.7)] scale-105'
-              : 'bg-[#1A142E]/95 text-[#F7CED7] border border-[#8B5CF6]/50 shadow-md shadow-[#8B5CF6]/20'
+              ? 'bg-[#AEFF2C] text-black border border-white/40 shadow-[0_0_16px_rgba(174,255,44,0.6)] scale-105'
+              : 'liquid-glass text-white'
           }`}
         >
-          <Sparkles className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#F7CED7]" />
           <span className="whitespace-nowrap">+ iGaming FB Buyer</span>
         </div>
       </div>
 
-      {/* 3. BADGE: + Команда под ключ */}
       <div
-        className="absolute bottom-7 sm:bottom-9 left-1 sm:left-2 z-20 animate-float-slow pointer-events-none"
+        className="absolute bottom-8 sm:bottom-10 left-1 sm:left-2 z-20 animate-float-slow pointer-events-none"
         style={{ animationDelay: '2.2s' }}
       >
         <div
-          className={`px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full font-mono text-[10px] sm:text-[11px] font-bold transition-all duration-300 shadow-md backdrop-blur-md ${
+          className={`px-3 py-1 rounded-full font-mono text-[10px] sm:text-[11px] font-bold transition-all duration-300 ${
             stirringFast
-              ? 'bg-[#1A142E] text-[#F7CED7] border-2 border-[#F7CED7] shadow-[0_0_14px_rgba(247,206,215,0.5)] scale-105'
-              : 'bg-[#1A142E]/95 text-white border border-[#F7CED7]/40'
+              ? 'bg-white text-black shadow-lg scale-105'
+              : 'liquid-glass text-white/90'
           }`}
         >
           <span className="whitespace-nowrap">+ Команда под ключ</span>
         </div>
       </div>
 
-      {/* 4. BADGE: + Webview Dev */}
       <div
         className="absolute bottom-14 sm:bottom-16 right-1 sm:right-0 z-20 animate-float-delayed pointer-events-none"
         style={{ animationDelay: '1s' }}
       >
         <div
-          className={`px-2.5 sm:px-3 py-0.5 sm:py-1 rounded-full font-mono text-[10px] sm:text-[11px] font-bold transition-all duration-300 shadow-md backdrop-blur-md ${
+          className={`px-3 py-1 rounded-full font-mono text-[10px] sm:text-[11px] font-bold transition-all duration-300 ${
             stirringFast
-              ? 'bg-[#1A142E] text-[#97D700] border-2 border-[#97D700] shadow-[0_0_14px_rgba(151,215,0,0.5)] scale-105'
-              : 'bg-[#1A142E]/95 text-[#97D700] border border-[#97D700]/40'
+              ? 'bg-[#9DFF00] text-black shadow-lg scale-105'
+              : 'liquid-glass text-[#B4F548]'
           }`}
         >
-          <span className="whitespace-nowrap">+ Webview Dev</span>
+          <span className="whitespace-nowrap">+ Webview / PWA Dev</span>
         </div>
       </div>
 
-      {/* Main SVG Vector Artwork */}
+      {/* Main SVG Cauldron in Obsidian & Pistachio-Lime */}
       <svg
         viewBox="0 0 400 400"
         className="w-full h-full relative z-10"
@@ -115,158 +107,98 @@ export const CauldronAnimation: React.FC = () => {
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
-          {/* Potion glow gradient */}
           <linearGradient id="potionGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#97D700" />
-            <stop offset="50%" stopColor="#85BE00" />
-            <stop offset="100%" stopColor="#154734" />
+            <stop offset="0%" stopColor="#C2FF60" />
+            <stop offset="50%" stopColor="#9DFF00" />
+            <stop offset="100%" stopColor="#3B5E00" />
           </linearGradient>
 
-          {/* Cauldron metallic texture */}
           <linearGradient id="cauldronGrad" x1="20%" y1="0%" x2="80%" y2="100%">
-            <stop offset="0%" stopColor="#2E2447" />
-            <stop offset="40%" stopColor="#1B152B" />
-            <stop offset="100%" stopColor="#0E0A1A" />
+            <stop offset="0%" stopColor="#26262B" />
+            <stop offset="45%" stopColor="#141417" />
+            <stop offset="100%" stopColor="#070709" />
           </linearGradient>
 
-          {/* Witch Hat gradient */}
-          <linearGradient id="witchGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#4C1D95" />
-            <stop offset="60%" stopColor="#2E1065" />
-            <stop offset="100%" stopColor="#180A30" />
-          </linearGradient>
-
-          {/* Logo round clip on cauldron belly */}
           <clipPath id="logoRoundClip">
             <rect x="178" y="252" width="44" height="44" rx="10" />
           </clipPath>
         </defs>
 
-        {/* 1. Mystic Steam & Vapors (Hardware accelerated, no heavy SVG raster blur) */}
+        {/* Rising Steam */}
         <g>
-          {/* Soft back-glow vapor paths */}
           <path
             d="M175 190 Q150 140 180 110 Q210 80 190 50"
-            stroke="#97D700"
-            strokeWidth={stirringFast ? '14' : '10'}
+            stroke="#9DFF00"
+            strokeWidth={stirringFast ? '13' : '9'}
             strokeLinecap="round"
             fill="none"
-            opacity="0.25"
+            opacity="0.22"
             className="animate-steam-1"
           />
           <path
             d="M175 190 Q150 140 180 110 Q210 80 190 50"
-            stroke="#97D700"
-            strokeWidth={stirringFast ? '7' : '4.5'}
-            strokeLinecap="round"
-            fill="none"
-            className="animate-steam-1 opacity-80"
-          />
-
-          <path
-            d="M205 185 Q230 140 210 100 Q190 70 215 40"
-            stroke="#8B5CF6"
-            strokeWidth={stirringFast ? '12' : '8'}
-            strokeLinecap="round"
-            fill="none"
-            opacity="0.25"
-            className="animate-steam-2"
-          />
-          <path
-            d="M205 185 Q230 140 210 100 Q190 70 215 40"
-            stroke="#8B5CF6"
+            stroke="#9DFF00"
             strokeWidth={stirringFast ? '6' : '4'}
             strokeLinecap="round"
             fill="none"
-            className="animate-steam-2 opacity-75"
+            className="animate-steam-1 opacity-85"
           />
 
           <path
-            d="M190 190 Q170 150 200 120 Q225 90 200 65"
-            stroke="#F7CED7"
+            d="M205 185 Q230 140 210 100 Q190 70 215 40"
+            stroke="#C2FF60"
             strokeWidth={stirringFast ? '10' : '7'}
             strokeLinecap="round"
             fill="none"
             opacity="0.2"
-            className="animate-steam-3"
+            className="animate-steam-2"
           />
           <path
-            d="M190 190 Q170 150 200 120 Q225 90 200 65"
-            stroke="#F7CED7"
-            strokeWidth={stirringFast ? '5' : '3'}
+            d="M205 185 Q230 140 210 100 Q190 70 215 40"
+            stroke="#FFFFFF"
+            strokeWidth={stirringFast ? '4.5' : '3'}
             strokeLinecap="round"
             fill="none"
-            className="animate-steam-3 opacity-75"
+            className="animate-steam-2 opacity-60"
+          />
+
+          <path
+            d="M190 190 Q170 150 200 120 Q225 90 200 65"
+            stroke="#9DFF00"
+            strokeWidth={stirringFast ? '8' : '5'}
+            strokeLinecap="round"
+            fill="none"
+            opacity="0.22"
+            className="animate-steam-3"
           />
         </g>
 
-        {/* 2. Witch Silhouette / Hat */}
-        <g id="witch-silhouette" className="opacity-95">
-          {/* Flowing hair */}
-          <path
-            d="M125 140 Q105 180 115 220 C120 195 135 180 135 155 Z"
-            fill="#8B5CF6"
-            opacity="0.85"
-          />
-          <path
-            d="M165 140 Q180 180 170 215 C165 190 155 175 155 155 Z"
-            fill="#8B5CF6"
-            opacity="0.85"
-          />
-
-          {/* Witch Face / Silhouette */}
-          <circle cx="145" cy="148" r="18" fill="#F7CED7" opacity="0.9" />
-
-          {/* Witch Hat Brim */}
-          <ellipse cx="145" cy="140" rx="46" ry="12" fill="url(#witchGrad)" transform="rotate(-10 145 140)" />
-          {/* Hat Ribbon in Pantone 375 C Lime */}
-          <ellipse cx="145" cy="138" rx="26" ry="7" fill="#97D700" transform="rotate(-10 145 138)" />
-          {/* Hat Cone */}
-          <path
-            d="M122 136 Q138 90 155 60 Q175 55 160 85 L168 132 Z"
-            fill="url(#witchGrad)"
-          />
-          {/* Hat Tip curved */}
-          <path
-            d="M155 60 Q170 52 182 58 Q174 68 160 85 Z"
-            fill="#4C1D95"
-          />
-          {/* Star brooch on hat in Pink 706 C */}
-          <circle cx="142" cy="137" r="3.5" fill="#F7CED7" />
-        </g>
-
-        {/* 3. Wooden Ladle / Stirring Wand */}
+        {/* Stirring Wand / Ladle */}
         <g
           id="ladle"
           className="animate-stir"
           style={{ animationDuration: stirringFast ? '1.3s' : '3.8s' }}
         >
-          {/* Ladle Handle */}
-          <line x1="255" y1="95" x2="195" y2="215" stroke="#C88E52" strokeWidth="6" strokeLinecap="round" />
-          <line x1="257" y1="92" x2="270" y2="65" stroke="#E2A669" strokeWidth="5" strokeLinecap="round" />
-          {/* Ladle Head with glowing brew */}
-          <circle cx="192" cy="220" r="14" fill="#97D700" opacity="0.9" />
-          <circle cx="192" cy="220" r="10" fill="#154734" />
+          <line x1="258" y1="92" x2="195" y2="215" stroke="#52525B" strokeWidth="6" strokeLinecap="round" />
+          <line x1="260" y1="89" x2="274" y2="62" stroke="#9DFF00" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="192" cy="220" r="14" fill="#9DFF00" opacity="0.9" />
+          <circle cx="192" cy="220" r="9" fill="#141417" />
         </g>
 
-        {/* 4. The Cauldron ("Котел") matching official logo profile */}
+        {/* Cauldron Body */}
         <g id="cauldron-body" className="animate-potion-pulse">
-          {/* Back rim of cauldron */}
-          <ellipse cx="200" cy="215" rx="88" ry="24" fill="#0E0A1A" stroke="#4C1D95" strokeWidth="3" />
-
-          {/* Bubbling green potion liquid surface */}
+          <ellipse cx="200" cy="215" rx="88" ry="24" fill="#0A0A0C" stroke="#27272A" strokeWidth="3" />
           <ellipse cx="200" cy="217" rx="80" ry="20" fill="url(#potionGrad)" />
 
-          {/* Potion swirl lines */}
-          <path d="M140 217 Q170 224 200 217 T260 217" stroke="#97D700" strokeWidth="3" opacity="0.85" />
-          <path d="M155 220 Q190 227 220 220 T245 220" stroke="#F7CED7" strokeWidth="2" opacity="0.7" />
+          <path d="M140 217 Q170 224 200 217 T260 217" stroke="#E4FF9E" strokeWidth="3" opacity="0.85" />
+          <path d="M155 220 Q190 227 220 220 T245 220" stroke="#FFFFFF" strokeWidth="1.8" opacity="0.55" />
 
-          {/* Bubbles in brew */}
+          {/* Bubbles */}
           <circle
             cx="165"
             cy="214"
             r={stirringFast ? '9' : '7'}
-            fill="#97D700"
+            fill="#9DFF00"
             className="animate-bubble-1"
             style={{ animationDuration: stirringFast ? '1.1s' : '2.4s' }}
           />
@@ -274,7 +206,7 @@ export const CauldronAnimation: React.FC = () => {
             cx="215"
             cy="212"
             r={stirringFast ? '11' : '9'}
-            fill="#97D700"
+            fill="#C2FF60"
             className="animate-bubble-2"
             style={{ animationDuration: stirringFast ? '1.3s' : '2.8s' }}
           />
@@ -282,7 +214,7 @@ export const CauldronAnimation: React.FC = () => {
             cx="190"
             cy="218"
             r={stirringFast ? '7' : '5'}
-            fill="#F7CED7"
+            fill="#FFFFFF"
             className="animate-bubble-3"
             style={{ animationDuration: stirringFast ? '1.5s' : '3.2s' }}
           />
@@ -290,32 +222,27 @@ export const CauldronAnimation: React.FC = () => {
             cx="235"
             cy="215"
             r="6"
-            fill="#8B5CF6"
+            fill="#9DFF00"
             className="animate-bubble-1"
             style={{ animationDelay: '0.6s', animationDuration: stirringFast ? '1.2s' : '2.4s' }}
           />
 
-          {/* Cauldron Belly / Bowl matching logo geometry */}
           <path
             d="M112 215 C108 280 140 335 200 335 C260 335 292 280 288 215 Z"
             fill="url(#cauldronGrad)"
-            stroke="#4C1D95"
+            stroke="#2E2E34"
             strokeWidth="3.5"
           />
 
-          {/* Front Rim Lip */}
-          <ellipse cx="200" cy="215" rx="88" ry="12" fill="none" stroke="#6D28D9" strokeWidth="5" />
+          <ellipse cx="200" cy="215" rx="88" ry="12" fill="none" stroke="#3F3F46" strokeWidth="4.5" />
 
-          {/* Cauldron Handles */}
-          <path d="M112 235 C95 235 95 260 112 260" stroke="#6D28D9" strokeWidth="5" strokeLinecap="round" fill="none" />
-          <path d="M288 235 C305 235 305 260 288 260" stroke="#6D28D9" strokeWidth="5" strokeLinecap="round" fill="none" />
+          <path d="M112 235 C95 235 95 260 112 260" stroke="#3F3F46" strokeWidth="5" strokeLinecap="round" fill="none" />
+          <path d="M288 235 C305 235 305 260 288 260" stroke="#3F3F46" strokeWidth="5" strokeLinecap="round" fill="none" />
 
-          {/* Cauldron Feet */}
-          <path d="M140 325 L125 358 L142 356 Z" fill="#0E0A1A" stroke="#2E1065" strokeWidth="2" />
-          <path d="M260 325 L275 358 L258 356 Z" fill="#0E0A1A" stroke="#2E1065" strokeWidth="2" />
-          <path d="M200 335 L200 365 L210 362 Z" fill="#0A0714" />
+          <path d="M140 325 L125 358 L142 356 Z" fill="#09090B" stroke="#27272A" strokeWidth="2" />
+          <path d="M260 325 L275 358 L258 356 Z" fill="#09090B" stroke="#27272A" strokeWidth="2" />
+          <path d="M200 335 L200 365 L210 362 Z" fill="#050507" />
 
-          {/* Official Logo on the Cauldron's belly */}
           <g id="cauldron-official-logo">
             <rect
               x="176"
@@ -323,8 +250,8 @@ export const CauldronAnimation: React.FC = () => {
               width="48"
               height="48"
               rx="12"
-              fill="#1A142E"
-              stroke="#97D700"
+              fill="#0D0D10"
+              stroke="#9DFF00"
               strokeWidth={stirringFast ? '2.5' : '1.5'}
               className="transition-all duration-300"
             />
@@ -340,34 +267,28 @@ export const CauldronAnimation: React.FC = () => {
           </g>
         </g>
 
-        {/* Small rising sparks */}
-        <circle cx="150" cy="170" r={stirringFast ? '3' : '2'} fill="#97D700" className="animate-bubble-2" />
-        <circle cx="250" cy="160" r={stirringFast ? '3.5' : '2.5'} fill="#F7CED7" className="animate-bubble-3" />
-        <circle cx="210" cy="130" r={stirringFast ? '3' : '2'} fill="#8B5CF6" className="animate-bubble-1" />
+        <circle cx="150" cy="170" r={stirringFast ? '3' : '2'} fill="#9DFF00" className="animate-bubble-2" />
+        <circle cx="250" cy="160" r={stirringFast ? '3.5' : '2.5'} fill="#FFFFFF" className="animate-bubble-3" />
+        <circle cx="210" cy="130" r={stirringFast ? '3' : '2'} fill="#C2FF60" className="animate-bubble-1" />
       </svg>
 
-      {/* Interactive prompt label with safe mobile sizing */}
+      {/* Interactive state pill */}
       <div className="absolute -bottom-2 sm:-bottom-3 text-center w-full z-30 px-2 flex justify-center">
         <div
-          className={`text-[10px] sm:text-[11px] font-mono px-3 sm:px-4 py-1.5 rounded-full border transition-all duration-300 inline-flex items-center gap-1.5 sm:gap-2 shadow-lg backdrop-blur-md max-w-full truncate ${
+          className={`text-[10px] sm:text-[11px] font-mono px-3.5 py-1.5 rounded-full transition-all duration-300 inline-flex items-center gap-2 max-w-full truncate ${
             stirringFast
-              ? 'bg-[#97D700] text-[#0B0813] font-black border-[#97D700] shadow-[#97D700]/30 scale-102'
-              : 'bg-[#141022]/95 text-[#E5E0F5] border-[#8B5CF6]/40 hover:border-[#97D700]/60'
+              ? 'bg-[#9DFF00] text-black font-bold shadow-[0_0_24px_rgba(157,255,0,0.45)]'
+              : 'liquid-glass text-white/80 hover:border-[#9DFF00]/50'
           }`}
         >
-          {stirringFast ? (
-            <>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#0B0813] animate-ping shrink-0" />
-              <Flame className="w-3 h-3 text-[#0B0813] animate-pulse shrink-0" />
-              <span className="truncate">Режим: ТУРБО (ROI 120%+)</span>
-            </>
-          ) : (
-            <>
-              <span className="w-1.5 h-1.5 rounded-full bg-[#97D700] shrink-0" />
-              <Sparkles className="w-3 h-3 text-[#97D700] shrink-0" />
-              <span className="truncate">Режим: Минимальный · Кликните для Турбо</span>
-            </>
-          )}
+          <span
+            className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+              stirringFast ? 'bg-black animate-ping' : 'bg-[#9DFF00]'
+            }`}
+          />
+          <span className="truncate">
+            {stirringFast ? 'Турбо-поиск активен · 3–5 дней' : 'Нажмите на котел для ускорения'}
+          </span>
         </div>
       </div>
     </div>

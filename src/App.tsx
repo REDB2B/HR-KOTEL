@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
+import { IntroCurtain } from './components/IntroCurtain';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { AboutSection } from './components/AboutSection';
 import { Directions } from './components/Directions';
 import { CandidateCooker } from './components/CandidateCooker';
-import { Cases } from './components/Cases';
 import { Workflow } from './components/Workflow';
 import { TrustAndFaq } from './components/TrustAndFaq';
+import { ContactsSection } from './components/ContactsSection';
 import { Footer } from './components/Footer';
 import { InstantModal } from './components/InstantModal';
 
@@ -21,35 +23,34 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0813] text-[#E5E0F5] selection:bg-[#97D700] selection:text-[#0B0813] overflow-x-hidden w-full max-w-full relative">
-      {/* Верхняя навигация */}
-      <Navbar onOpenInstantModal={() => handleOpenInstantModal()} />
+    <div className="min-h-screen bg-black text-white selection:bg-[#9DFF00] selection:text-black overflow-x-clip w-full max-w-full relative">
+      {/* Быстрая шторка загрузки с плавной доводкой */}
+      <IntroCurtain />
 
-      {/* Основной контент */}
-      <main className="w-full max-w-full overflow-x-hidden">
-        {/* Герой-секция с котлом */}
+      {/* Шапка */}
+      <Navbar onOpenInstantModal={handleOpenInstantModal} />
+
+      {/* Контент: строгое чередование 60% Obsidian (#000) / 30% Leather (#0B0B0E) + Liquid Glass / 10% Pistachio */}
+      <main className="w-full max-w-full overflow-x-clip">
         <Hero onOpenInstantModal={(direction) => handleOpenInstantModal(direction)} />
 
-        {/* Направления и вертикали */}
+        <AboutSection onOpenInstantModal={handleOpenInstantModal} />
+
         <Directions onOpenInstantModal={(direction) => handleOpenInstantModal(direction)} />
 
-        {/* Конфигуратор «Сварить команду» */}
         <CandidateCooker onSuccessSubmit={(_tg, _email) => {}} />
 
-        {/* Кейсы */}
-        <Cases onOpenInstantModal={(caseTitle) => handleOpenInstantModal(undefined, caseTitle)} />
-
-        {/* 4-шаговый процесс работы */}
         <Workflow onOpenInstantModal={() => handleOpenInstantModal()} />
 
-        {/* FAQ */}
-        <TrustAndFaq onOpenInstantModal={() => handleOpenInstantModal()} />
+        <TrustAndFaq onOpenInstantModal={handleOpenInstantModal} />
+
+        <ContactsSection onOpenInstantModal={handleOpenInstantModal} />
       </main>
 
-      {/* Футер с быстрой формой */}
-      <Footer onOpenInstantModal={(dir) => handleOpenInstantModal(dir)} />
+      {/* Подвал */}
+      <Footer onOpenInstantModal={handleOpenInstantModal} />
 
-      {/* Глобальная быстрая модалка (Telegram + Email) */}
+      {/* Плавное Liquid Glass окно быстрой заявки */}
       <InstantModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
