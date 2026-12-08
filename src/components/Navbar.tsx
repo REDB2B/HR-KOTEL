@@ -4,9 +4,10 @@ import { KotelCauldronMark } from './KotelBrand';
 
 interface NavbarProps {
   onOpenInstantModal: (direction?: string, title?: string) => void;
+  minimalNav?: boolean;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenInstantModal }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenInstantModal, minimalNav = false }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -52,23 +53,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInstantModal }) => {
         </a>
 
         {/* Navigation Links (Desktop) */}
-        <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-white/75">
-          <a href="#about" className="hover:text-[#9DFF00] whitespace-nowrap">
-            Подход
-          </a>
-          <a href="#directions" className="hover:text-[#9DFF00] whitespace-nowrap">
-            Позиции
-          </a>
-          <a href="#candidate-cooker" className="hover:text-[#9DFF00] whitespace-nowrap">
-            Бриф
-          </a>
-          <a href="#workflow" className="hover:text-[#9DFF00] whitespace-nowrap">
-            Этапы
-          </a>
-          <a href="#contacts" className="hover:text-[#9DFF00] whitespace-nowrap">
-            Контакты
-          </a>
-        </nav>
+        {!minimalNav && (
+          <nav className="hidden lg:flex items-center gap-8 text-sm font-medium text-white/75">
+            <a href="#directions" className="hover:text-[#9DFF00] whitespace-nowrap">
+              Роли
+            </a>
+            <a href="#faq" className="hover:text-[#9DFF00] whitespace-nowrap">
+              Вопросы
+            </a>
+            <a href="#contacts" className="hover:text-[#9DFF00] whitespace-nowrap">
+              Контакты
+            </a>
+          </nav>
+        )}
 
         {/* Actions (Desktop) */}
         <div className="hidden sm:flex items-center gap-3 shrink-0">
@@ -91,48 +88,36 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenInstantModal }) => {
           >
             Заявка
           </button>
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="w-10 h-10 flex items-center justify-center text-white bg-white/[0.05] hover:bg-white/[0.1] rounded-xl border border-white/10"
-            aria-label="Открыть меню навигации"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5 text-[#9DFF00]" /> : <Menu className="w-5 h-5" />}
-          </button>
+          {!minimalNav && (
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="w-10 h-10 flex items-center justify-center text-white bg-white/[0.05] hover:bg-white/[0.1] rounded-xl border border-white/10"
+              aria-label="Открыть меню навигации"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5 text-[#9DFF00]" /> : <Menu className="w-5 h-5" />}
+            </button>
+          )}
         </div>
       </div>
 
       {/* Mobile dropdown */}
-      {mobileMenuOpen && (
+      {!minimalNav && mobileMenuOpen && (
         <div className="lg:hidden border-b border-white/10 bg-[#0A0A0C]/95 backdrop-blur-xl px-5 py-5 space-y-4">
           <div className="flex flex-col gap-1 text-sm font-medium text-white/85">
-            <a
-              href="#about"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-3 rounded-lg hover:bg-white/[0.06] hover:text-[#9DFF00]"
-            >
-              Подход
-            </a>
             <a
               href="#directions"
               onClick={() => setMobileMenuOpen(false)}
               className="py-2.5 px-3 rounded-lg hover:bg-white/[0.06] hover:text-[#9DFF00]"
             >
-              Позиции в iGaming
+              Роли в iGaming
             </a>
             <a
-              href="#candidate-cooker"
+              href="#faq"
               onClick={() => setMobileMenuOpen(false)}
               className="py-2.5 px-3 rounded-lg hover:bg-white/[0.06] hover:text-[#9DFF00]"
             >
-              Быстрый бриф
-            </a>
-            <a
-              href="#workflow"
-              onClick={() => setMobileMenuOpen(false)}
-              className="py-2.5 px-3 rounded-lg hover:bg-white/[0.06] hover:text-[#9DFF00]"
-            >
-              Этапы найма
+              Вопросы и условия
             </a>
             <a
               href="#contacts"

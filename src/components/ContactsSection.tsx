@@ -7,12 +7,17 @@ import { sendLeadToGoogleScript } from '../utils/leadSender';
 
 interface ContactsSectionProps {
   onOpenInstantModal?: (direction?: string, title?: string) => void;
+  surface?: 'black' | 'leather';
+  activeDots?: number;
 }
 
 /**
- * Блок 7: #contacts (60% База #000000 + форма Liquid Glass без карточки "Прямой канал / Менеджер в Telegram")
+ * Блок: #contacts (чередуемый фон black / leather + форма Liquid Glass)
  */
-export const ContactsSection: React.FC<ContactsSectionProps> = () => {
+export const ContactsSection: React.FC<ContactsSectionProps> = ({
+  surface = 'black',
+  activeDots = 3,
+}) => {
   const [telegram, setTelegram] = useState('');
   const [email, setEmail] = useState('');
   const [isEmployer, setIsEmployer] = useState(false);
@@ -65,14 +70,18 @@ export const ContactsSection: React.FC<ContactsSectionProps> = () => {
   return (
     <section
       id="contacts"
-      className="py-16 md:py-24 bg-black border-b border-white/[0.08] relative overflow-hidden w-full max-w-full"
+      className={`py-14 md:py-20 ${
+        surface === 'leather'
+          ? 'leather-surface'
+          : 'bg-black border-b border-white/[0.08]'
+      } relative overflow-hidden w-full max-w-full`}
     >
       {/* Subtle pistachio ambient light */}
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[320px] sm:w-[580px] h-[220px] bg-[#9DFF00]/[0.07] blur-[120px] pointer-events-none rounded-full" />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-10">
-          <SectionLabel activeCount={5} text="Контакты" />
+        <div className="text-center mb-8">
+          <SectionLabel activeCount={activeDots} text="Контакты" />
           <h2 className="font-display-kotel text-2xl sm:text-4xl md:text-5xl font-extrabold uppercase leading-tight">
             <span className="display-gradient">Связаться</span>{' '}
             <span className="text-[#9DFF00]">с менеджером</span>

@@ -2,15 +2,15 @@ import React, { useState } from 'react';
 import { IntroCurtain } from './components/IntroCurtain';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { AboutSection } from './components/AboutSection';
-import { Directions } from './components/Directions';
-import { CandidateCooker } from './components/CandidateCooker';
-import { Workflow } from './components/Workflow';
-import { TrustAndFaq } from './components/TrustAndFaq';
+import { QuickOverview } from './components/QuickOverview';
 import { ContactsSection } from './components/ContactsSection';
 import { Footer } from './components/Footer';
 import { InstantModal } from './components/InstantModal';
 
+/**
+ * Вариант А: Ультра-короткий рекламный переходник (2 экрана + Футер)
+ * Чередование цветов: Hero (#000) -> QuickOverview (Leather) -> Contacts (#000) -> Footer (Leather)
+ */
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
   const [presetTitle, setPresetTitle] = useState<string | undefined>();
@@ -24,33 +24,20 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-black text-white selection:bg-[#9DFF00] selection:text-black overflow-x-clip w-full max-w-full relative">
-      {/* Быстрая шторка загрузки с плавной доводкой */}
       <IntroCurtain />
 
-      {/* Шапка */}
-      <Navbar onOpenInstantModal={handleOpenInstantModal} />
+      <Navbar minimalNav onOpenInstantModal={handleOpenInstantModal} />
 
-      {/* Контент: строгое чередование 60% Obsidian (#000) / 30% Leather (#0B0B0E) + Liquid Glass / 10% Pistachio */}
       <main className="w-full max-w-full overflow-x-clip">
         <Hero onOpenInstantModal={(direction) => handleOpenInstantModal(direction)} />
 
-        <AboutSection onOpenInstantModal={handleOpenInstantModal} />
+        <QuickOverview onOpenInstantModal={(direction) => handleOpenInstantModal(direction)} />
 
-        <Directions onOpenInstantModal={(direction) => handleOpenInstantModal(direction)} />
-
-        <CandidateCooker onSuccessSubmit={(_tg, _email) => {}} />
-
-        <Workflow onOpenInstantModal={() => handleOpenInstantModal()} />
-
-        <TrustAndFaq onOpenInstantModal={handleOpenInstantModal} />
-
-        <ContactsSection onOpenInstantModal={handleOpenInstantModal} />
+        <ContactsSection surface="black" activeDots={3} onOpenInstantModal={handleOpenInstantModal} />
       </main>
 
-      {/* Подвал */}
-      <Footer onOpenInstantModal={handleOpenInstantModal} />
+      <Footer surface="leather" onOpenInstantModal={handleOpenInstantModal} />
 
-      {/* Плавное Liquid Glass окно быстрой заявки */}
       <InstantModal
         isOpen={modalOpen}
         onClose={() => setModalOpen(false)}
