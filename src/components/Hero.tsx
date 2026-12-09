@@ -16,7 +16,6 @@ export const Hero: React.FC<HeroProps> = () => {
   const [email, setEmail] = useState('');
   const [isEmployer, setIsEmployer] = useState(false);
   const [employerError, setEmployerError] = useState(false);
-  const [showCandidateNotice, setShowCandidateNotice] = useState(false);
   const [tgError, setTgError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -201,22 +200,6 @@ export const Hero: React.FC<HeroProps> = () => {
                     <span>{loading ? 'Передаем менеджеру...' : 'Связаться с менеджером'}</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
-
-                  {/* Candidate self-filter (does not trigger Pixel) */}
-                  <div className="pt-0.5 text-center">
-                    <button
-                      type="button"
-                      onClick={() => setShowCandidateNotice((prev) => !prev)}
-                      className="text-[11px] text-white/50 hover:text-[#9DFF00] underline decoration-dotted cursor-pointer"
-                    >
-                      Вы специалист и ищете работу?
-                    </button>
-                    {showCandidateNotice && (
-                      <div className="mt-2 p-2.5 rounded-xl bg-[#141418] border border-white/15 text-left text-[11px] text-white/80 leading-relaxed">
-                        <b className="text-[#9DFF00]">Важно:</b> KOTEL HR — агентство для работодателей в iGaming. Через этот сайт мы принимаем заявки только от компаний и овнеров на поиск сотрудников.
-                      </div>
-                    )}
-                  </div>
 
                   <div className="flex items-center gap-2 text-[11px] text-white/50 pt-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#9DFF00] shrink-0" />

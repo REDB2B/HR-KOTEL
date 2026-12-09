@@ -43,14 +43,15 @@ export const KotelCauldronMark: React.FC<{ className?: string }> = ({ className 
 /**
  * Фирменный индикатор секций с точками как на kotel-agency.online
  */
-export const SectionLabel: React.FC<{ activeCount: number; text: string; id?: string }> = ({
-  activeCount,
-  text,
-  id,
-}) => (
+export const SectionLabel: React.FC<{
+  activeCount: number;
+  text: string;
+  id?: string;
+  totalDots?: number;
+}> = ({ activeCount, text, id, totalDots = 3 }) => (
   <div className="inline-flex items-center gap-3 mb-4">
     <span className="inline-flex items-center gap-1.5" aria-hidden="true">
-      {[1, 2, 3, 4, 5].map((idx) => (
+      {Array.from({ length: totalDots }, (_, i) => i + 1).map((idx) => (
         <i
           key={idx}
           className={`block w-2 h-2 rounded-full transition-colors ${

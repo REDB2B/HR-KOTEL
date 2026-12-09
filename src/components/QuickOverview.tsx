@@ -12,14 +12,14 @@ interface QuickOverviewProps {
  */
 export const QuickOverview: React.FC<QuickOverviewProps> = ({ onOpenInstantModal }) => {
   const rolePills = [
-    { label: 'Media Buyer (FB / Google)', tone: 'bg-[#9DFF00] text-black' },
+    { label: 'Media Buyer', tone: 'bg-[#9DFF00] text-black' },
     { label: 'Team Lead', tone: 'bg-white text-black' },
     { label: 'Команда под ключ', tone: 'bg-[#AEFF2C] text-black' },
     { label: 'Webview / PWA Dev', tone: 'bg-[#EAEAEA] text-black' },
     { label: 'Affiliate Manager', tone: 'bg-[#18181D] text-white border border-white/15' },
     { label: 'BDM', tone: 'bg-white text-black' },
     { label: 'VIP Retention', tone: 'bg-[#9DFF00] text-black' },
-    { label: 'SEO / ASO Specialist', tone: 'bg-[#18181D] text-[#9DFF00] border border-[#9DFF00]/35' },
+    { label: 'Traffic Lead', tone: 'bg-[#18181D] text-[#9DFF00] border border-[#9DFF00]/35' },
     { label: 'C-Level (CMO / COO)', tone: 'bg-[#EAEAEA] text-black' },
     { label: 'Motion Designer', tone: 'bg-[#18181D] text-white border border-white/15' },
   ];

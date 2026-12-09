@@ -3,13 +3,14 @@ import { IntroCurtain } from './components/IntroCurtain';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { QuickOverview } from './components/QuickOverview';
+import { TrustAndFaq } from './components/TrustAndFaq';
 import { ContactsSection } from './components/ContactsSection';
 import { Footer } from './components/Footer';
 import { InstantModal } from './components/InstantModal';
 
 /**
- * Вариант А: Ультра-короткий рекламный переходник (2 экрана + Футер)
- * Чередование цветов: Hero (#000) -> QuickOverview (Leather) -> Contacts (#000) -> Footer (Leather)
+ * Вариант Б: Рекламный переходник + снятие возражений (3 экрана + Футер)
+ * Чередование цветов: Hero (#000) -> QuickOverview (Leather) -> FAQ (#000) -> Contacts (Leather) -> Footer (#000)
  */
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -26,17 +27,19 @@ export default function App() {
     <div className="min-h-screen bg-black text-white selection:bg-[#9DFF00] selection:text-black overflow-x-clip w-full max-w-full relative">
       <IntroCurtain />
 
-      <Navbar minimalNav onOpenInstantModal={handleOpenInstantModal} />
+      <Navbar onOpenInstantModal={handleOpenInstantModal} />
 
       <main className="w-full max-w-full overflow-x-clip">
         <Hero onOpenInstantModal={(direction) => handleOpenInstantModal(direction)} />
 
         <QuickOverview onOpenInstantModal={(direction) => handleOpenInstantModal(direction)} />
 
-        <ContactsSection surface="black" activeDots={3} onOpenInstantModal={handleOpenInstantModal} />
+        <TrustAndFaq onOpenInstantModal={handleOpenInstantModal} />
+
+        <ContactsSection surface="leather" activeDots={3} onOpenInstantModal={handleOpenInstantModal} />
       </main>
 
-      <Footer surface="leather" onOpenInstantModal={handleOpenInstantModal} />
+      <Footer surface="black" onOpenInstantModal={handleOpenInstantModal} />
 
       <InstantModal
         isOpen={modalOpen}

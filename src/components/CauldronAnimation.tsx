@@ -63,7 +63,7 @@ export const CauldronAnimation: React.FC = () => {
             layout="row"
             title="Закрытая база iGaming"
             value="12 000+"
-            change="FB · Google · ASO · Dev"
+            change="Под любые источники трафика"
             suffix=""
             icon={Users}
             gradient="from-white/15 to-white/5"

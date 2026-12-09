@@ -28,7 +28,6 @@ export const InstantModal: React.FC<InstantModalProps> = ({
   const [comment, setComment] = useState('');
   const [isEmployer, setIsEmployer] = useState(false);
   const [employerError, setEmployerError] = useState(false);
-  const [showCandidateNotice, setShowCandidateNotice] = useState(false);
   const [tgError, setTgError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -46,7 +45,6 @@ export const InstantModal: React.FC<InstantModalProps> = ({
     }
     setTgError(null);
     setEmployerError(false);
-    setShowCandidateNotice(false);
   }, [presetDirection, presetTitle, isOpen]);
 
   useEffect(() => {
@@ -119,7 +117,6 @@ export const InstantModal: React.FC<InstantModalProps> = ({
     setComment('');
     setIsEmployer(false);
     setEmployerError(false);
-    setShowCandidateNotice(false);
     setTgError(null);
     onClose();
   };
@@ -260,7 +257,7 @@ export const InstantModal: React.FC<InstantModalProps> = ({
                     <input
                       type="text"
                       name="direction"
-                      placeholder="Например: нужен Senior FB Buyer в гемблинг"
+                      placeholder="Например: нужен Senior Media Buyer в гемблинг"
                       value={role}
                       onChange={(e) => setRole(e.target.value)}
                       className="w-full px-4 py-2.5 rounded-xl bg-[#1A1A1F] text-white border border-white/10 focus:border-[#9DFF00] focus:outline-none text-base sm:text-xs placeholder:text-white/35"
@@ -330,23 +327,6 @@ export const InstantModal: React.FC<InstantModalProps> = ({
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
-
-                  {!isQuestionMode && (
-                    <div className="text-center">
-                      <button
-                        type="button"
-                        onClick={() => setShowCandidateNotice((prev) => !prev)}
-                        className="text-[11px] text-white/45 hover:text-[#9DFF00] underline decoration-dotted cursor-pointer"
-                      >
-                        Ищете работу как кандидат?
-                      </button>
-                      {showCandidateNotice && (
-                        <div className="mt-2 p-2.5 rounded-xl bg-[#141418] border border-white/15 text-left text-[11px] text-white/80 leading-relaxed">
-                          <b className="text-[#9DFF00]">Только для работодателей:</b> через этот сайт мы принимаем заказы от компаний и овнеров на поиск сотрудников.
-                        </div>
-                      )}
-                    </div>
-                  )}
 
                   <div className="flex items-center gap-2 text-[11px] text-white/45 pt-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-[#9DFF00] shrink-0" />
